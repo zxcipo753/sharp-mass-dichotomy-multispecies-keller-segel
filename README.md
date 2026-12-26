@@ -1,68 +1,84 @@
 # A sharp mass dichotomy for multispecies Keller–Segel systems
 
 Peiwei Wu and Qian Peng · December 26, 2026  
-Correspondence to [Qian Peng](mailto:zxcipo753@gmail.com)
+Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
-[Read the paper](main.pdf) · [LaTeX source](main.tex) · [Exact calculations](verify.py) · [Citation](CITATION.cff)
+[Paper](main.pdf) · [LaTeX source](main.tex) · [Exact calculations](verify.py) · [Citation](CITATION.cff) · [All releases on Zenodo](https://doi.org/10.5281/zenodo.25648489)
 
-## Result
+## What the masses determine
 
-For finitely many populations on $\mathbb R^d$, $d\ge 3$, consider parabolic–elliptic Newtonian attraction with common diffusion power $m=2-2/d$. The positive diffusivities $D_i$ and nonnegative sensitivities $\chi_{ij}$ admit positive weights $w_i$ with $a_{ij}=w_i\chi_{ij}=w_j\chi_{ji}$. Set $k_i=w_i D_i$ and normalize the Newtonian kernel by $-\Delta N=\delta_0$. The matrix $A$ is symmetric and entrywise nonnegative. Self-attraction is allowed.
+We study a finite parabolic–elliptic system on $\mathbb R^d$, $d\ge 3$, with $m=2-2/d$,
 
-At prescribed species masses $M_i$, define
+$$
+\partial_t u_i=D_i\Delta u_i^m-\nabla\cdot(u_i\nabla V_i),\qquad
+V_i=\sum_j\chi_{ij}N*u_j,\qquad -\Delta N=\delta_0.
+$$
+
+Diffusivities are positive and sensitivities are nonnegative. An arrow $j\to i$ means $\chi_{ij}>0$. Self-attraction is allowed. Delete zero-mass species before forming the graph.
+
+Every nonnegative integrable density vector admits a maximal solution. No spatial moment is required. The solutions have a strong $L^1$ trace and are bounded on compact positive-time intervals, with $u_i^m,u_i^{m-1/2}\in L^2_tH^1_x$ there. For bounded data these bounds extend to time zero. For $L^1\cap L^m$ data uniqueness and strong $L^m$ continuity at zero hold. Uniqueness at a general $L^1$ trace remains open here.
+
+Write $B(t)=\max_i\|u_i(t)\|_\infty$. Collapse means that the maximal time $T_*$ is finite and $B(t)$ tends to infinity as $t$ increases to $T_*$. A single species can cause breakdown.
+
+### Theorem A under detailed balance
+
+Suppose $a_{ij}=w_i\chi_{ij}=w_j\chi_{ji}$ for some $w_i>0$. At the prescribed masses $M_i$ form
 
 $$
 S(M)=\sup_{\int f_i=M_i}
 \frac{\tfrac12\sum_{i,j}a_{ij}\int f_i(N*f_j)}
-{\sum_i \tfrac{k_i}{m-1}\int f_i^m},
+{\sum_i \tfrac{w_iD_i}{m-1}\int f_i^m},
 \qquad 0\le f_i\in L^1\cap L^m.
 $$
 
-For **every** nonnegative bounded integrable datum of finite second moment, Theorem 1 gives a unique maximal bounded weak solution.
-
-| Mass regime | Conclusion |
+| Mass regime | Conclusion for every maximal solution |
 | --- | --- |
-| $S(M)<1$ | Global existence by coercivity. |
-| $S(M)=1$ | Global existence, including unequal masses in the two-species cross-attraction system. |
-| $S(M)>1$ | The sum of spatial essential suprema tends to infinity at a finite maximal time, including for nonradial data with positive initial free energy. |
+| $S<1$ | Global with $B(t)\le C/t$ for every $t>0$, independently of the initial shapes. |
+| $S=1$ | Global and uniformly bounded after every positive waiting time. Bounded data satisfy $\sup_{t\ge0} B(t)\le C B(0)$. |
+| $S>1$ | **Every trajectory collapses in finite time**, including nonradial data and traces with undefined initial energy. |
 
-Delete zero-mass species before forming components. The largest component ratio determines the threshold. Each solution is continuous in time into $L^1$ and bounded in space-time on every compact lifespan interval, with $u_i^m,u_i^{m-1/2}\in L^2_tH^1_x$ there.
+At equality, $L^1\cap L^m$ data satisfy $B(t)\le C(K_0)(1+t^{-a})$ with $a=1/(1+\theta(1-\theta))$ and $\theta=m-1$. The constant uses the dimension, coefficients, masses and a bound $K_0$ on the initial $m$-power integrals. This short-time power is optimal uniformly over such families. The result includes unequal masses on the [Carrillo–Lin cross-attraction curve](https://doi.org/10.1016/j.jfa.2026.111783).
 
-## Relation to earlier results
+### Theorem B for a general directed graph
 
-[Carrillo and Lin](https://doi.org/10.1016/j.jfa.2026.111783) identified the exact two-species curve in equations (1.10)–(1.11). Their Theorem 1.4 gives global existence below it for their admissible data, which include an initial $H^1$ assumption, and constructs negative-energy blow-up data above it. [Figure 2 and the text on p. 11](https://ora.ox.ac.uk/objects/uuid:38cdff93-dbbb-4f29-8661-52dad88e8db4/files/r2v23vx299#page=11) leave equality and the conclusion for every supercritical datum undecided. The paper appeared online December 1, 2026 in *Journal of Functional Analysis* **292**(6), 111783 (2027).
+Keep only the internal arrows of each strongly connected component $C$. On a component with an edge, there is a unique multiplier $\lambda_C>0$ of the internal sensitivities admitting a continuous decreasing radial equilibrium with the prescribed masses and compact support. This equilibrium is unique in the stated class up to common dilation. Set $\lambda_C=\infty$ for a singleton without a loop and $S_{\rm dir}=\max_C 1/\lambda_C$. Under detailed balance this equals $S$.
 
-[Blanchet, Carrillo and Laurençot](https://doi.org/10.1007/s00526-008-0200-7) proved the scalar endpoint and negative-energy blow-up above it, with $\nabla (u^0)^m\in L^2$ among their assumptions. They [left open](https://arxiv.org/pdf/0801.2310#page=5) whether positive-energy supercritical solutions could be global. [Bedrossian and Kim](https://doi.org/10.1137/120882731) proved blow-up in the homogeneous scalar problem for continuous radial supercritical data of finite second moment with $u^0(0)>0$, including examples of arbitrarily large positive energy. See [Theorem 9](https://arxiv.org/pdf/1108.5301#page=9). [Yao, Lemma 3.1](https://www.numdam.org/article/AIHPC_2014__31_1_81_0.pdf#page=7) gives a uniform-in-time scalar bound at critical mass for bounded continuous data of finite second moment. [Elbar, Fernández-Jiménez and Santambrogio](https://arxiv.org/pdf/2512.17772#page=4) identify the remaining supercritical question for general data. Their [Theorem 1.7(iii)](https://arxiv.org/pdf/2512.17772#page=9) has a finite-horizon constant for critical scalar $L^m$ data.
+- **All data are global** exactly when $S_{\rm dir}\le1$. Each maximal solution is then global. Strict inequality gives $B(t)\le C/t$.
+- Above one, **every bounded datum radial about one common center** collapses in finite time. The profiles may have central holes. Whether a nonradial global trajectory can coexist with such collapse in an unbalanced system remains open.
+- At equality, all bounded data stay uniformly bounded exactly when every critical component ($\lambda_C=1$) has no incoming arrow from another component. Under this condition the all-time estimate $C B(0)$ holds for bounded data, and every solution from an integrable trace is bounded after each positive wait.
 
-The advances here are global existence on the full critical surface for the stated systems and finite-time breakdown for every supercritical datum in the class.
+In dimension three, take the unit cycle $3\to1\to2\to3$, diffusivities $(27,1/2,8/3)$ and masses $\rho(1,8,27)M_c$ for $\rho>0$, where $M_c$ is the unit scalar critical mass. Its multiplier is $\rho^{-2/3}$. At $\rho=1$ adding a pure diffuser with just one arrow $4\to1$ leaves global existence intact. Some bounded compactly supported data now produce growth at least $c(1+t)^b$ in physical time, for some $b>0$. In a separate construction with common input to every critical row, choosing the input strength realizes matching bounds of order $(1+t)^p$ for any prescribed $p>0$ along one trajectory.
 
 ## Reading the proof
 
-- Sections 2–3 restore coercivity on small cubes at a putative finite terminal time. A tail estimate preserves variance, and a mass deficit gives a strict loss in the variational quotient.
-- Sections 4–6 study arbitrary profiles with small confined dissipation. Bounds on the second moment preserve mass on the expansion scale. Smaller scales may lose mass. A quantitative interval estimate and a radial comparison control what can remain. The scalar precedents are [Carrillo, Hittmeir, Volzone and Yao](https://doi.org/10.1007/s00222-019-00898-x) and [Calvez, Carrillo and Hoffmann](https://doi.org/10.1016/j.na.2020.112222).
-- Section 7 rules out mass spread across many annuli. On each connected supercritical component the confined dissipation has positive infimum under a fixed upper bound on the second moment, without a common density or energy bound. Corollary 6 gives an implicit variational lifespan estimate.
-- Section 8 proves the local theory, energy identities, uniqueness and continuation. Section 9 explains the scope.
-
-The result does not establish uniform bounds at infinite time for coupled critical populations, identify which species diverge or describe continuation after collapse. It gives no closed formula for the unequal-mass threshold. Different powers, irreversible interactions, time-dependent or non-Newtonian signals, bounded domains, arbitrary initial measures and infinite variance fall outside the theorem.
+| Sections | Argument |
+| --- | --- |
+| 1–3 | The solution class, two thresholds, comparison of positive-part integrals at all heights, and the stationary multiplier. A radial supporting plane identifies the balanced quotient. |
+| 4–5 | Comparison of enclosed masses, radial collapse and propagation of an incoming signal across a critical component. |
+| 6 | Local construction, continuation, smoothing, strong initial traces, uniqueness for finite initial diffusion energy and sharpness over families. |
+| 7–9 | Paired virial estimates, recovery of tightness with bounded interval tests, exclusion of concentration across many scales and moment-free collapse. Corollary 9.1 gives a separate implicit lifespan bound for bounded data with finite second moment. |
+| 10 | Limitations, including time-dependent signals and continuation past collapse. |
 
 ## Reproduction
 
-From this directory run
+Run from this directory with Python 3.8 or newer and Tectonic. The verifier uses only the Python standard library. Check the supplied files before regenerating the PDF, since build timestamps may change the binary digest. Tectonic may fetch TeX resources on first use.
 
 ~~~sh
-python3 -I -B verify.py
+shasum -a 256 -c SHA256SUMS.txt
+python3 -I -B -W error verify.py
 tectonic --keep-logs main.tex
 ~~~
 
-The script runs with Python 3.8 or newer. It uses SymPy when available. Otherwise it uses exact sparse polynomials over rational numbers and explicit elementary differentiation rules. It requires no data files or network access. Tectonic may download its TeX packages on first use.
+The verifier checks 24 rational identities and 25 positivity certificates for all real $d\ge3$, using polynomial coefficients after $d=3+x$ and checking the denominators. The remaining checks are finite.
 
-| Calculation | Scope |
+| Calculation | Cases |
 | --- | --- |
-| 43 identities | Scaling, energy and moment algebra, interpolation, the radial supporting plane and iteration exponents |
-| 18 signs | Positive constants and nonnegative coefficients in numerator and denominator after $d=3+x$ and, where relevant, $p=8+y$, with $p=4$ checked separately |
-| 612 interval tests | Exact piecewise integration of the paired first moment for $6\times6\times17$ rational triples |
-| 625 shell comparisons | Selection under possible changes of order for $5^4$ label pairs, averaging ties that are null in the analytic argument |
+| Concentration on four-entry lists and contact-square identities | 1,280 and 490 |
+| First variations of the reduced deformation and exterior signs | 648 and 405 |
+| Cycle equations, threshold orientations and growth comparisons | 9, 3 and 648 |
+| Rooted graph inequalities with sample constants and enumeration counts | 6,481 and 4 |
+| Clipped interval averages, pair and confinement signs, energy square completions | 5,236, 2,835 and 3,087 |
 
-The script takes the differential identities and radial equation as inputs. It does not simulate the system or certify the analytic estimates, compactness arguments, limiting operations, or the PDE theorem.
+The graph enumeration covers the singleton loop and all loop-free strongly connected labelled graphs on two to four vertices. The first variations use exact dual numbers at sample inputs. The script takes the analytic formulas as inputs. It does not prove the uniform remainder at moving edges, the comparison principles, compactness or either PDE theorem.
 
-The package is distributed under the [MIT License](LICENSE).
+Distributed under the [MIT License](LICENSE).

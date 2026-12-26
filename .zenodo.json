@@ -3,22 +3,30 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-26",
-  "version": "v1.0.0",
+  "version": "v2.0.0",
   "creators": [
-    {"name": "Wu, Peiwei", "orcid": "0009-0008-3096-1669"},
-    {"name": "Peng, Qian", "orcid": "0009-0009-2486-2485"}
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    }
   ],
-  "description": "<p>For parabolic–elliptic Keller–Segel systems on Euclidean space of dimension d ≥ 3, we consider Newtonian attraction, common porous medium exponent m = 2 − 2/d, and a finite nonnegative interaction matrix satisfying detailed balance. Let S be the supremum of attraction energy divided by diffusion energy at fixed species masses. For every nonnegative bounded integrable datum with finite second moment, the unique maximal bounded weak solution is global if S ≤ 1. If S &gt; 1, its maximal time is finite and the sum of the spatial essential suprema tends to infinity.</p><p>The result covers the unequal-mass endpoint of the Carrillo–Lin cross-attraction curve and arbitrary supercritical data, including nonradial data with positive initial free energy. At equality, a uniform loss in the energy ratio under a mass deficit combines with a tail estimate for the second moment. Above threshold, a positive lower bound on confined dissipation for fixed masses on a connected component and bounded second moment yields a variational lifespan bound. The proof uses interval centers, radial mass coordinates and estimates across annuli.</p>",
+  "description": "<p>We study parabolic–elliptic Keller–Segel systems on Euclidean space in dimension d ≥ 3, with Newtonian attraction, positive diffusivities and common exponent m = 2 − 2/d. Initial densities are nonnegative and integrable, with no moment assumption. Solutions have a strong L¹ trace and are bounded on compact positive-time intervals. Uniqueness at the initial time is proved for L¹ ∩ Lᵐ data.</p><p>Under detailed balance the sharp ratio S of attraction to diffusion at the prescribed masses determines the lifespan of every maximal solution. All are global for S ≤ 1 and all collapse in finite time for S &gt; 1, even when the initial energy is undefined. At equality every bounded datum satisfies an all-time bound proportional to its initial peak, including on the unequal-mass two-species curve. For integrable traces the peak stays bounded after any positive waiting time.</p><p>For directed attraction, each interacting strongly connected component has a stationary multiplier fixed by its masses. All data are global exactly when every multiplier is at least one. If any multiplier is below one, every bounded datum radial about one common center gives finite-time collapse. Whether a nonradial global solution can coexist with these collapsing solutions without balance remains open.</p><p>At the directed threshold, every bounded datum stays uniformly bounded exactly when no critical component receives an external arrow. One incoming arrow can produce infinite-time growth. With common input from a pure diffuser, any prescribed positive power of growth is realized along a single trajectory.</p>",
   "language": "eng",
   "license": "MIT",
   "access_right": "open",
   "keywords": [
     "Keller–Segel systems",
+    "multispecies chemotaxis",
     "critical mass",
     "porous medium diffusion",
     "Newtonian attraction",
+    "directed interactions",
     "finite-time blow-up",
-    "multispecies chemotaxis"
+    "uniform boundedness"
   ],
   "related_identifiers": [
     {

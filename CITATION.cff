@@ -9,8 +9,8 @@ authors:
   - family-names: Peng
     given-names: Qian
     orcid: "https://orcid.org/0009-0009-2486-2485"
-    email: zxcipo753@gmail.com
-version: "v1.0.0"
+    email: qianpeng@student.unimelb.edu.au
+version: "v2.0.0"
 date-released: "2026-12-26"
 license: MIT
 repository-code: "https://github.com/zxcipo753/sharp-mass-dichotomy-multispecies-keller-segel"
@@ -24,7 +24,7 @@ preferred-citation:
     - family-names: Peng
       given-names: Qian
       orcid: "https://orcid.org/0009-0009-2486-2485"
-      email: zxcipo753@gmail.com
+      email: qianpeng@student.unimelb.edu.au
   year: 2026
   month: 12
   notes: "Preprint, December 26, 2026."

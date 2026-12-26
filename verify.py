@@ -1,326 +1,342 @@
-"""Exact algebra and finite examples for the multispecies Keller–Segel paper.
-
-Run with python3 -I -B verify.py. SymPy is optional. Without it, the same
-rational identities and sign certificates are checked by sparse polynomial
-arithmetic, with the elementary differentiation rules given explicitly.
-No PDE simulation, network access or file output is involved.
+#!/usr/bin/env python3
+"""Exact algebra and finite stress tests for the multispecies Keller–Segel paper. Python 3.8+, standard library.
+No equation solver, external data, statistical tests or formal PDE verification.
 """
-
-from fractions import Fraction as Q
+from fractions import Fraction as F
 from itertools import product
 
-try:
-    import sympy as sp
-except ModuleNotFoundError as exc:
-    if exc.name != "sympy":
-        raise
-    sp = None
+counts = {}
 
 
-# A polynomial is a dict from sorted tuples of variable names to coefficients.
-# The empty tuple is the constant monomial. No numerical sampling is used.
-
-def poly_add(left, right):
-    out = left.copy()
-    for key, coeff in right.items():
-        out[key] = out.get(key, 0) + coeff
-    return {key: val for key, val in out.items() if val}
+def check(kind, truth):
+    if not truth:
+        raise ArithmeticError("failed: " + kind)
+    counts[kind] = counts.get(kind, 0) + 1
 
 
-def poly_mul(left, right):
-    out = {}
-    for i, a in left.items():
-        for j, b in right.items():
-            key = tuple(sorted(i + j))
-            out[key] = out.get(key, 0) + a * b
-    return {key: val for key, val in out.items() if val}
+# Polynomials, coefficient of x^i at position i. Rational identities are
+# checked after clearing denominators; signs are certified for x >= 0.
+def add(a, b):
+    v = [F(0)] * max(len(a), len(b))
+    for t in (a, b):
+        for i, x in enumerate(t):
+            v[i] += x
+    return tuple(v)
 
 
-class Rational:
-    """A quotient of polynomials over Q. We need no common-factor removal."""
+def mul(a, b):
+    v = [F(0)] * (len(a) + len(b) - 1)
+    for i, x in enumerate(a):
+        for j, y in enumerate(b):
+            v[i+j] += x*y
+    return tuple(v)
 
-    def __init__(self, num, den=None):
-        self.num = num
-        self.den = {(): Q(1)} if den is None else den
-        if not self.den:
-            raise ZeroDivisionError("identically zero polynomial denominator")
+
+def pos(t):
+    return t[0] > 0 and min(t) >= 0
+
+
+class R:
+    def __init__(self, p, q=(1,)):
+        self.p = p if isinstance(p, tuple) else (F(p),)
+        self.q = q
+        if not pos(self.q):
+            raise ArithmeticError("denominator sign not certified")
 
     @staticmethod
-    def coerce(value):
-        if isinstance(value, Rational):
-            return value
-        if not isinstance(value, (int, Q)):
-            raise TypeError(value)
-        return Rational({(): Q(value)} if value else {})
+    def cast(t):
+        return t if isinstance(t, R) else R(t)
 
-    def __neg__(self):
-        return Rational({key: -a for key, a in self.num.items()}, self.den)
-
-    def __add__(self, other):
-        b = self.coerce(other)
-        return Rational(poly_add(poly_mul(self.num, b.den), poly_mul(b.num, self.den)),
-                        poly_mul(self.den, b.den))
+    def __add__(self, b):
+        b = R.cast(b)
+        return R(add(mul(self.p, b.q), mul(b.p, self.q)), mul(self.q, b.q))
 
     __radd__ = __add__
 
-    def __sub__(self, other):
-        return self + (-other)
+    def __neg__(self):
+        return R(tuple(-i for i in self.p), self.q)
 
-    def __rsub__(self, other):
-        return (-self) + other
+    def __sub__(self, b):
+        return self + (-b)
+
+    def __rsub__(self, b):
+        return b + (-self)
+
+    def __mul__(self, b):
+        b = R.cast(b)
+        return R(mul(self.p, b.p), mul(self.q, b.q))
+
+    __rmul__ = __mul__
+
+    def __truediv__(self, b):
+        b = R.cast(b)
+        return self * R(b.q, b.p)
+
+    def __rtruediv__(self, b):
+        return R.cast(b) / self
+
+
+def eq(a, b):
+    check("identities for all d >= 3", not any(R.cast(a-b).p))
+
+
+def gt(a):
+    check("positive for all d >= 3", pos(R.cast(a).p))
+
+
+def exponents():
+    d = R((3, 1))
+    m = 2 - 2/d
+    th = m - 1
+    al = m - F(1, 2)
+    k = 2*al
+    p = k*d/(d-2)
+    hls = 2*d/(d+2)
+    s = 3*d/(d+2)
+    q = d*s/(d-s)
+    # PDE scaling, height comparison, multiplier and support regularity
+    eq(d*th, d-2)
+    eq(2*(d-1)/d, m)
+    eq(d+(2-d)/th, 0)
+    eq(th-1, -2/d)
+    eq(m/th-1, 1/th)
+    eq(m - 1 + 2/d, 1)
+    eq(m - (m+1), -1)  # volume power: P^2 and differentiated q^m
+    eq(d*m+2, 2*d)  # mass-preserving dilation of both PDE terms
+    eq(2*(al/th-1), 1/th)
+    # High-level comparison and the short-time smoothing exponent
+    a = 1/(1+th*(1-th))
+    hpower = 1-th+1/th
+    eq(1/(th*hpower), a)
+    eq(1-(1-th)/hpower, a)
+    eq(m-th*(m-1), 1/a)  # matching pure bump after volume doubling
+    eq(1/hls, 1/d + F(1, 2))
+    eq(1/d + m/2, 1)
+    # Interior compactness and exterior interpolation
+    eq(1/s+2/q, 1)
+    eq(3/s, 3-k+k/p)
+    eq(2*(d*al+1)-d, 2*d-2)
+    eta = (p-m)/(p-1)
+    beta = (m-1)*p/(k*(p-1))
+    gamma = eta+beta-1
+    eq(eta+beta*k, m)
+    eq(eta+beta*k/p, 1)
+    eq((2*d-2)*beta, d-2)
+    eq(gamma, (d-2)/(d*(d-1)))
+    eq((1-beta)/beta, d/(d-2))
+    eq(beta*d/(d-2), 1-beta)  # integrated Young estimate
+    eq((d-2)+d, 2*d-2)  # Rescaled dissipation
+    for t in (th, 1-th, 1/th-1, m-hls, hls-1, hpower, a, 1-a,
+              1-(d-1)/d, k-1, p-m, p-s, 1-1/s-1/q, 3-k,
+              eta, beta, gamma, 1-eta, F(1, 2)-beta, (1-beta)/beta-1,
+              1-beta/(1-beta), 2*d-(d-2), 2*d-beta*(d-1),
+              2*d-beta/(1-beta), eta/(1-beta)-eta):
+        gt(t)
+
+
+def level_checks():
+    # All lists, sets (including non-top sets) and levels. Unequal lists,
+    # ties and a zero tail are allowed.
+    for values in product(range(4), repeat=4):
+        ordered = sorted(values, reverse=True)
+        for size in range(5):
+            direct = max(sum(x*b for x, b in zip(values, mask))
+                         for mask in product((0, 1), repeat=4) if sum(mask) == size)
+            costs = [sum(max(x-h, 0) for x in values) + h*size for h in range(5)]
+            check("finite concentration duality", direct == min(costs)
+                  == sum(ordered[:size]) == costs[(ordered+[0])[size]])
+    # z optimization, including values on both sides of the minimizer.
+    for P, curvature, trial in product(range(1, 8), range(1, 8), range(10)):
+        curv = F(curvature, 3)
+        z0 = P/curv
+        z = F(trial, 4)
+        cost = lambda x: x*x*curv - 2*x*P
+        check("contact square identities", cost(z0) == -P*P/curv and
+              cost(z)-cost(z0) == curv*(z-z0)**2 >= 0)
+
+
+# First-order dual numbers at rational test points. Real powers in the
+# deformation are taken only at base 1, so differentiation is exact.
+class Jet:
+    def __init__(self, x, dx=0):
+        self.x, self.dx = F(x), F(dx)
+
+    @staticmethod
+    def cast(x):
+        return x if isinstance(x, Jet) else Jet(x)
+
+    def __add__(self, other):
+        b = Jet.cast(other)
+        return Jet(self.x+b.x, self.dx+b.dx)
+
+    __radd__ = __add__
+
+    def __neg__(self):
+        return Jet(-self.x, -self.dx)
+
+    def __sub__(self, b):
+        return self + (-Jet.cast(b))
 
     def __mul__(self, other):
-        b = self.coerce(other)
-        return Rational(poly_mul(self.num, b.num), poly_mul(self.den, b.den))
+        b = Jet.cast(other)
+        return Jet(self.x*b.x, self.dx*b.x+self.x*b.dx)
 
     __rmul__ = __mul__
 
     def __truediv__(self, other):
-        b = self.coerce(other)
-        return Rational(poly_mul(self.num, b.den), poly_mul(self.den, b.num))
-
-    def __rtruediv__(self, other):
-        return self.coerce(other) / self
+        b = Jet.cast(other)
+        return self * Jet(1/b.x, -b.dx/b.x**2)
 
     def __pow__(self, exponent):
-        if not isinstance(exponent, int) or exponent < 0:
-            raise ValueError(exponent)
-        result = self.coerce(1)
-        for _ in range(exponent):
-            result = result * self
-        return result
+        if self.x != 1:
+            raise ArithmeticError("unexpected fractional power")
+        return Jet(1, exponent*self.dx)
+
+    def exp(self):
+        if self.x != 0:
+            raise ArithmeticError("unexpected exponential")
+        return Jet(1, self.dx)
 
 
-def symbols(names):
-    if sp is not None:
-        return sp.symbols(names, positive=True)
-    return tuple(Rational({(name,): Q(1)}) for name in names.split())
+def deformation():
+    eps = Jet(0, 1)
+    for d, y, i, drop, variation in product((3, 4, 5, 8, 17, 103),
+            (F(1, 97), F(1), F(7, 3)), range(3), range(4), (-3, 0, 2)):
+        m = 2 - F(2, d)
+        # Sample independent values and slopes, including incoming plateaus.
+        U = [F(3), F(7, 2), F(6)]
+        v = [F(j+1, 10) if j < drop else F(0) for j in range(3)]
+        chi = [F(2), F(1, 2), F(5, 4)]
+        h = [F(1, 4), F(2), F(7, 9)]
+        hp, hpp = F(variation, 5), F(variation+1, 6)
+        z = [y*(eps*a).exp() for a in h]
+        zp = (eps*h[i]).exp()*(1 + eps*y*hp)
+        zpp = (eps*h[i]).exp()*(2*eps*hp + eps*y*hpp + y*(eps*hp)*(eps*hp))
+        interp = lambda j, t: U[j]+v[j]*(t-y)
+        incoming = sum(chi[j]*interp(j, z[j]) for j in range(3))
+        shifted = sum(chi[j]*interp(j, z[i]) for j in range(3))
+        base = sum(c*x for c, x in zip(chi, U))
+        # a(z) abbreviates D K m y^m q_i(z)^theta, with arbitrary first jet.
+        a = Jet(F(2, 5) if i < drop else 0, variation)
+        test = (incoming - (y*zp/z[i])**m*shifted + a*zp**(m-2)*zpp)/y
+        expected = (a.x*hpp + (2*a.x/y-m*base)*hp
+                    + sum(chi[j]*v[j]*(h[j]-h[i]) for j in range(3)))
+        check("directed first variations", test.x == 0 and test.dx == expected)
+    # Sign outside the core in Section 5.1, using A/y >= sum chi q.
+    for d, y, p, a, c, extra in product((3, 4, 12), (1, 2, 11), (4, 5, 9),
+                                        (0, 1, 3), (0, 2), (0, 1, 10)):
+        if c+extra == 0:
+            continue
+        m = 2 - F(2, d)
+        A = y*(c+extra)
+        val = F(p*a, (1+y)**2)*(p+1-2*F(1+y, y)) + m*p*A/(1+y)-c
+        check("outer deformation signs", val > 0)
 
 
-x, y = symbols("x y")
-if sp is not None:
-    d, p = symbols("d p")
-else:
-    # Work in shifted variables throughout. Translation preserves identities.
-    d, p = 3 + x, 8 + y
-
-theta = (d - 2) / d
-m = 1 + theta
-alpha = m - Q(1, 2)
-k = 2 * alpha
-P = k * d / (d - 2)
-s = 3 * d / (d + 2)
-b = 2 * d / (d + 2)
-counter = {"identities": 0, "signs": 0}
+def cycle_checks():
+    # Cycle in Section 1. Cube the pressure equations to remove theta = 1/3.
+    # Scale total masses by rho = k^3. Then lambda = k^(-2).
+    b = (1, 8, 27)
+    diffusion = (F(27), F(1, 2), F(8, 3))
+    for k in (F(1, 2), F(1), F(2)):
+        t, lam = k**3, k**(-2)
+        for i in range(3):
+            check("one-way cycle equations", (lam*t*b[i-1])**3
+                  == diffusion[i]**3*t*b[i])
+        check("cycle threshold orientations", (t-1)*(lam-1) < 0
+              or t == lam == 1)
 
 
-def require(condition, name):
-    if not condition:
-        raise AssertionError(name)
+def growth_checks():
+    # R is the pure volume scale, v its derivative, b = kappa H/R.
+    # w is the nonnegative correction a(t). Its derivative is -delta v w/R.
+    # Test both residuals at every sampled input in [b(1-w), b].
+    for d, radius, speed, rate, w, mix in product(
+            (3, 5, 8, 17), (1, 3, 19), (F(1, 2), F(4)),
+            (F(1, 9), F(1), F(7, 2)), (F(0), F(1, 7), F(3, 4)),
+            (F(0), F(1, 3), F(1))):
+        delta = F(2, d)
+        b = rate*speed/radius
+        dw = -delta*speed*w/radius
+        neg_log_deriv_small = rate*speed/radius
+        correction_deriv = -rate*dw/delta
+        neg_log_deriv_large = neg_log_deriv_small - correction_deriv
+        actual = b*(1-w*mix)
+        check("matching growth comparisons", correction_deriv == b*w
+              and 0 < neg_log_deriv_large <= actual <= neg_log_deriv_small)
 
 
-def identity(name, expr):
-    if sp is None:
-        value = Rational.coerce(expr).num
-        require(not value, (name, value))
-    else:
-        value = sp.cancel(expr)
-        require(value == 0, (name, value))
-    counter["identities"] += 1
+def graph_checks():
+    # All loop-free strongly connected labelled graphs through four vertices,
+    # and the one-vertex loop. Rows receive the outgoing signal from columns.
+    # Normalize the example core budget to e=1, C=10, c=1.
+    for n in range(1, 5):
+        vertices = range(n)
+        edges = [(j, i) for j in vertices for i in vertices if i != j or n == 1]
+        total = 0
+        for mask in range(1, 1 << len(edges)):
+            incoming = [set() for _ in vertices]
+            for k, (j, i) in enumerate(edges):
+                if mask >> k & 1:
+                    incoming[i].add(j)
+            distances = []
+            for root in vertices:
+                dist = {root: 0}
+                for depth in range(1, n):
+                    new = {i for i in vertices if i not in dist and
+                           not incoming[i].isdisjoint(dist)}
+                    if not new:
+                        break
+                    dist.update({i: depth for i in new})
+                if len(dist) != n:
+                    break
+                distances.append(dist)
+            if len(distances) != n:
+                continue
+            total += 1
+            for root, dist in enumerate(distances):
+                g = [F(1, 20**(1+dist[i])) for i in vertices]
+                margins = [int(i == root) - 10*g[i] + sum(g[j] for j in incoming[i])
+                           for i in vertices]
+                check("directed graph and root margins", min(margins) > 0)
+        check("graph counts", total == (1, 1, 18, 1606)[n-1])
 
 
-def positive(name, expr):
-    # Sufficient certificate on d = 3 + x, p = 8 + y, x,y >= 0.
-    if sp is None:
-        for part in (expr.num, expr.den):
-            require(part.get((), 0) > 0, (name, part))
-            require(all(c >= 0 for c in part.values()), (name, part))
-    else:
-        value = sp.cancel(expr.subs({d: 3 + x, p: 8 + y}))
-        for part in sp.fraction(value):
-            poly = sp.Poly(part, x, y, domain=sp.QQ)
-            require(poly.coeff_monomial(1) > 0, (name, poly))
-            require(all(c >= 0 for c in poly.coeffs()), (name, poly))
-    counter["signs"] += 1
+def cutoff_checks():
+    # Test indicator truncations of an odd coordinate exactly. Decreasing
+    # radial cutoffs on a slice are mixtures of these truncations.
+    for c, a, L, B in product(range(-8, 9), range(1, 8), range(11), range(1, 5)):
+        left, right = max(c-a, -L), min(c+a, L)
+        mean = F(right**2-left**2, 4*a) if right >= left else F(0)
+        clip = max(-B, min(c, B))
+        check("bounded interval tests", clip*mean >= 0
+              and (abs(c)+a > L or mean == c))
+    # Two radii r1 <= r2, cutoff fractions t1 >= t2. Test the one-sided
+    # virial defect in Section 7 and the confinement sign in Section 9.
+    for r1, r2, k, j, z in product(range(6), range(6), range(5), range(5),
+                                    range(-4, 5)):
+        if r1 > r2 or k < j:
+            continue
+        u, v = F(k, 4), F(j, 4)
+        corr = ((u-1)*r1*r1 + (v-1)*r2*r2 - (u+v-2)*r1*r2*F(z, 4))
+        check("pair and trap signs", corr <= 0 and u*u <= u and v*v <= v)
+    # A nontrivial finite set of square completions including negative
+    # cross terms. xg denotes sum X.sqrt(f)g.
+    for d, x, g, X, E in product((3, 4, 9), range(-3, 4), range(-3, 4),
+                                  range(-3, 4), (-2, 0, 3)):
+        lhs = (d-2)*E - g*g - X*g - x*X
+        rhs = -(g+X)**2 + (d-2)*E + X*g + X**2 - x*X
+        check("energy completions", lhs == rhs)
 
-
-def scaling_and_energy():
-    identity("diffusion scaling", d * (m - 1) - (d - 2))
-    identity("ray homogeneity", 2 - m - 2 / d)
-    identity("tail at saturation", (2 - d) / theta + d)
-    identity("flux chain", alpha - 1 + Q(1, 2) - (m - 1))
-    identity("regularized gradient weight", 2 * (alpha - 1) - (2 * m - 3))
-    identity("HLS", 2 / b + (d - 2) / d - 2)
-    identity("HLS mass interpolation", 1 / d + m / 2 - 1)
-    identity("HLS reciprocal interpolation", 1 / d + Q(1, 2) - 1 / b)
-    positive("b>1", b - 1)
-    positive("m>b", m - b)
-    identity("virial diffusion coefficient", (d - 2) / theta - d)
-    identity("force scaling", d * alpha + 1 - (d / 2 + d - 1))
-    identity("force squared integral scaling", 2 * (d * alpha + 1) - d - (2 * d - 2))
-    identity("level interval mass scaling", -1 + (1 - d) + d)
-    identity("paired centers scaling", -2 + d - (d - 2))
-    identity("weighted shell scaling", d * m - d - (d - 2))
-    identity("moment kernel scaling", (d - 1) + 1 - d)
-    U, W, D, I = symbols("U W D I")
-    # D here denotes the unconfined dissipation at the dilated profile.
-    cross = -d * theta * U + (d - 2) * W
-    F_tau = (d - 2) * (U - W) - D
-    half_I_tau = -I + d * theta * U - (d - 2) * W
-    identity("confined energy derivative", F_tau + half_I_tau + D + 2 * cross + I)
-
-
-def moment_bounds():
-    # Test bounds after (21) and time conversion in Corollary 6.
-    # For the annular field G(r) e_r the derivative eigenvalues
-    # on the inner region are G'(r) and G(r)/r. The dropped cutoff
-    # derivative has nonnegative sign.
-    positive("inner radial power", d - 1)
-    positive("dimension gap in the virial bound", d - 2)
-    radius, cost, threshold, scale_d = symbols("radius cost threshold scale_d")
-    # At a cutoff of the negative energy, use R^(2-d) = radius^2 / scale_d.
-    after = 2 * cost * radius**2 / (2 * (d - 2) * radius**2 / scale_d)
-    identity("virial remaining time", after - cost * scale_d / (d - 2))
-    # Differentiate log(1+d*t)/d and the square root in the tail estimate.
-    action, deriv = symbols("action deriv")
-    if sp is not None:
-        clock_rate = sp.diff(sp.log(1 + d * threshold) / d, threshold)
-        root_rate = sp.diff(sp.sqrt(deriv), deriv) * 2 * sp.sqrt(deriv * action)
-        root_action = sp.sqrt(action)
-    else:
-        clock_rate = (d / (1 + d * threshold)) / d
-        # Here deriv and action represent the positive square roots.
-        root_rate = (1 / (2 * deriv)) * 2 * deriv * action
-        root_action = action
-    identity("rescaled clock", clock_rate - 1 / (1 + d * threshold))
-    identity("weighted tail Cauchy bound", root_rate - root_action)
-
-
-def interpolation():
-    q = d * s / (d - s)
-    identity("fractional gradient target", q - 3 * d / (d - 1))
-    identity("local Holder", 1 / s + 2 / q - 1)
-    identity("local interpolation", 3 / s - (3 - k + k / P))
-    identity("absorption power", 3 - k - 4 / d)
-    identity("scaled local lower-order term", d * (k - 1) - (2 * d - 4))
-    for name, expr in [("s>1", s - 1), ("s<d", d - s), ("P>s", P - s),
-                       ("P>m", P - m), ("P>k", P - k), ("k>1", k - 1),
-                       ("k<3", 3 - k), ("m>1", theta)]:
-        positive(name, expr)
-    eta = (P - m) / (P - 1)
-    beta = (m - 1) * P / (k * (P - 1))
-    identity("shell power of v", eta + beta * k - m)
-    identity("shell Holder weights", eta + beta * k / P - 1)
-    identity("shell gain", eta + beta - 1 - (d - 2) / (d * (d - 1)))
-    positive("summability gain", eta + beta - 1)
-    for fixed, base in [(True, m), (False, p / 2)]:
-        h = p + m - 1
-        endpoint = d * h / (d - 2)
-        lam = (p + 1 - base) / (endpoint - base)
-        zeta = lam * d / (d - 2)
-        identity("continuation weights", base * (1 - lam) + h * zeta - p - 1)
-        gap = h - theta * base - (p + 1 - base)
-        if fixed:
-            identity("fixed p gap", gap - 2 * (m - 1) / d)
-            if sp is None:
-                # The first iteration uses p=4, outside the shifted p-domain.
-                endpoint4 = d * (4 + m - 1) / (d - 2)
-                gap4 = 1 - (5 - m) / (endpoint4 - m) * d / (d - 2)
-            else:
-                gap4 = (1 - zeta).subs(p, 4)
-            positive("fixed p absorption", gap4)
-        else:
-            identity("dyadic gap", gap - (p - 2) / d)
-            identity("Young power", (1 - lam) / (1 - zeta) - 2 * p / (p - 2))
-            positive("uniform gap", 1 - zeta - 1 / (d + 2))
-            positive("dyadic interpolation", lam)
-            positive("dyadic upper weight", 1 - lam)
-
-
-def radial_coordinates():
-    # Exponents of the physical radius after substituting s and s'.
-    es, et = 2 - d, 2 - 2 * d
-    identity("inverse mass derivative", (es - 1) - (d - 1) - et)
-    identity("diffusion integrand", m * es - theta * et)
-    identity("dual coefficient", m * (es - et) - (2 * d - 2))
-    identity("lower boundary power", m - theta - 1)
-    identity("pressure cancellation", (2 * d - 2) / (d - 2) - m / theta)
-    # Hessian and Euler identity, up to the positive multiplicative constant.
-    S, T = symbols("S T")
-    if sp is not None:
-        h = S**m * T**(-theta)
-        grad = [sp.diff(h, var) / h for var in (S, T)]
-        hess = sp.hessian(h, (S, T)) / h
-    else:
-        # Power rule, divided by the monomial h to cancel fractional powers.
-        powers, variables = (m, -theta), (S, T)
-        grad = [a / var for a, var in zip(powers, variables)]
-        hess = {(i, j): grad[i] * (powers[j] - int(i == j)) / variables[j]
-                for i, j in product(range(2), repeat=2)}
-    identity("Euler identity", grad[0] * S + grad[1] * T - 1)
-    vec = (1 / S, -1 / T)
-    for i, j in product(range(2), repeat=2):
-        identity("perspective Hessian", hess[i, j] - m * theta * vec[i] * vec[j])
-    positive("convexity coefficient", m * theta)
-    # Use r^d = Z, r^(2d-2) = Z^2/r^2. Differentiate B in (19).
-    r, Z, u, sigma, K, mass, trap = symbols("r Z u sigma K mass trap")
-    # The cancellation holds even treating the common u^theta as independent.
-    u_power = u**theta if sp is not None else Rational({("u_power",): Q(1)})
-    C0 = (d - 2) / sigma
-    p_over_s = K * m * u_power * Z / (theta * r**2)
-    derivative_um = -u * (mass * r / (sigma * Z) + trap * r) / K
-    derivative_B = K / C0 * (
-        (2*d - 2) * Z**2 * u * u_power / r**3
-        + Z**2 * derivative_um / r**2
-    ) / (sigma * Z * u / r)
-    identity("stationary supporting plane",
-             p_over_s - derivative_B - (mass / sigma + trap * Z) / (d - 2))
-
-
-def interval_density(t, a, b):
-    """Exact density of the difference of two centered uniforms."""
-    return max(0, min(a, t + b) - max(-a, t - b)) / (4 * a * b)
-
-
-def interval_witnesses():
-    # For uniform intervals the weight in Lemma 3 is a piecewise quadratic.
-    # Endpoint signs of the affine density difference suffice on each segment.
-    cases = 0
-    for aa, bb, vv in product(range(1, 7), range(1, 7), range(17)):
-        a, b, v = Q(aa, 3), Q(bb, 4), Q(vv, 5)
-        def delta(t):
-            return interval_density(t - v, a, b) - interval_density(t + v, a, b)
-        knots = sorted({Q(0), v + a + b} |
-                       {abs(v + i*a + j*b) for i, j in product((-1, 1), repeat=2)})
-        area = Q(0)
-        for left, right in zip(knots, knots[1:]):
-            middle = (left + right) / 2
-            dl, dm, dr = map(delta, (left, middle, right))
-            require(dl >= 0 and dr >= 0 and 2*dm == dl+dr, (a, b, v, left))
-            # Exact integral of a quadratic by the three-point formula.
-            area += (right-left) * (left*dl + 4*middle*dm + right*dr) / 6
-        require(area == v, ("interval moment", a, b, v, area))
-        cases += 1
-    return cases
-
-
-def shell_witnesses():
-    # Check the selected-label bound, including order reversals.
-    count = 0
-    for a, b, c, e in product(range(1, 6), repeat=4):
-        selected = Q(c) if a < b else Q(e) if b < a else Q(c + e, 2)
-        require(selected >= min(c, e), ("shell selection", a, b, c, e))
-        count += 1
-    return count
 
 if __name__ == "__main__":
-    scaling_and_energy()
-    moment_bounds()
-    interpolation()
-    radial_coordinates()
-    ni, ns = interval_witnesses(), shell_witnesses()
-    print("PASS", counter["identities"], "symbolic identities and",
-          counter["signs"], "positive rational functions")
-    print("PASS", ni, "exact interval tests and", ns, "shell selection tests")
-    print("Scope: algebra and finite witnesses only. The PDE proof is analytic.")
-
+    exponents()
+    level_checks()
+    deformation()
+    cycle_checks()
+    growth_checks()
+    graph_checks()
+    cutoff_checks()
+    for key, number in counts.items():
+        print("PASS", number, key)
+    print("Scope: exact algebra and finite tests only. No PDE or priority claim is machine-checked.")
