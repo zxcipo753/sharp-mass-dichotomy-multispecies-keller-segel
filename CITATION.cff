@@ -10,7 +10,7 @@ authors:
     given-names: Qian
     orcid: "https://orcid.org/0009-0009-2486-2485"
     email: qianpeng@student.unimelb.edu.au
-version: "v2.0.0"
+version: "v3.0.0"
 date-released: "2026-12-26"
 license: MIT
 repository-code: "https://github.com/zxcipo753/sharp-mass-dichotomy-multispecies-keller-segel"

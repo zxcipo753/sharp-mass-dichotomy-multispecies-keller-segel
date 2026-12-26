@@ -3,7 +3,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-26",
-  "version": "v2.0.0",
+  "version": "v3.0.0",
   "creators": [
     {
       "name": "Wu, Peiwei",
@@ -14,7 +14,7 @@
       "orcid": "0009-0009-2486-2485"
     }
   ],
-  "description": "<p>We study parabolic–elliptic Keller–Segel systems on Euclidean space in dimension d ≥ 3, with Newtonian attraction, positive diffusivities and common exponent m = 2 − 2/d. Initial densities are nonnegative and integrable, with no moment assumption. Solutions have a strong L¹ trace and are bounded on compact positive-time intervals. Uniqueness at the initial time is proved for L¹ ∩ Lᵐ data.</p><p>Under detailed balance the sharp ratio S of attraction to diffusion at the prescribed masses determines the lifespan of every maximal solution. All are global for S ≤ 1 and all collapse in finite time for S &gt; 1, even when the initial energy is undefined. At equality every bounded datum satisfies an all-time bound proportional to its initial peak, including on the unequal-mass two-species curve. For integrable traces the peak stays bounded after any positive waiting time.</p><p>For directed attraction, each interacting strongly connected component has a stationary multiplier fixed by its masses. All data are global exactly when every multiplier is at least one. If any multiplier is below one, every bounded datum radial about one common center gives finite-time collapse. Whether a nonradial global solution can coexist with these collapsing solutions without balance remains open.</p><p>At the directed threshold, every bounded datum stays uniformly bounded exactly when no critical component receives an external arrow. One incoming arrow can produce infinite-time growth. With common input from a pure diffuser, any prescribed positive power of growth is realized along a single trajectory.</p>",
+  "description": "<p>We study multispecies Keller–Segel systems on Euclidean space in every dimension d ≥ 3 with diffusion exponent m = 2 − 2/d. For each strongly connected component, an internal stationary multiplier is determined by the prescribed masses. The largest reciprocal multiplier S determines whether all data are global. No spatial moments are required.</p><p>For instantaneous Newtonian signals we allow arbitrary nonnegative directed sensitivities and integrable populations. Every maximal solution is global for S ≤ 1. For S &gt; 1 every trajectory collapses under detailed balance, and all bounded common-center radial data collapse for general directed attraction. After adjoining independent critical scalar sources to any supercritical component, one obtains a network admitting a nonradial stationary vector at the same enlarged masses as these collapsing radial solutions. On an isolated supercritical component no bounded profile can persist globally by translations and dilations alone.</p><p>For diffusing signals without degradation, the populations start bounded and integrable. Each component has a common signal time and a symmetric positive semidefinite weighted internal attraction matrix, possibly singular. Signal times may differ between components and arrows between them are arbitrary. Initial signals are Newtonian potentials of bounded integrable sources. All data are global exactly for S ≤ 1. Above one there exist collapsing radial data, and on an isolated supercritical block every common-center radial datum with compatible radial signals collapses, regardless of the initial energy sign.</p><p>On the global side a uniform linear population peak estimate holds in both systems exactly when no critical component receives an external arrow. For diffusing signals the estimate includes the initial signal sources. Both threshold criteria also hold separately for zero and instantaneous initialization, with the initial population peak alone in the bound. With instantaneous initialization, a stationary critical scalar source feeding one row of a critical block can force the peak to tend to infinity along a single global solution.</p>",
   "language": "eng",
   "license": "MIT",
   "access_right": "open",
@@ -24,6 +24,8 @@
     "critical mass",
     "porous medium diffusion",
     "Newtonian attraction",
+    "parabolic–elliptic systems",
+    "parabolic–parabolic systems",
     "directed interactions",
     "finite-time blow-up",
     "uniform boundedness"

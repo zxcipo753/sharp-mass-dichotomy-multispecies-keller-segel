@@ -9,7 +9,7 @@
 \usepackage[colorlinks=true,allcolors=ink,bookmarksnumbered=true]{hyperref}
 \hypersetup{pdftitle={A sharp mass dichotomy for multispecies Keller--Segel systems},
   pdfauthor={Peiwei Wu and Qian Peng},
-  pdfsubject={Directed Newtonian attraction, critical boundedness and finite-time collapse}}
+  pdfsubject={Instantaneous and diffusing signals, critical boundedness and collapse}}
 \newtheorem{theorem}{Theorem}
 \renewcommand{\thetheorem}{\Alph{theorem}}
 \newtheorem{proposition}{Proposition}[section]
@@ -34,45 +34,57 @@
 
 \title{A sharp mass dichotomy for\\multispecies Keller--Segel systems}
 \author{Peiwei Wu\and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
-\date{December 26, 2026}
+\date{December 26, 2026; expanded December 26, 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We study parabolic--elliptic Keller--Segel systems on $\R^d$, $d\ge3$,
-with Newtonian attraction and diffusion exponent $m=2-2/d$. Initial
-densities are nonnegative and integrable, with no moment assumption.
-Under detailed balance let $S$ be the sharp ratio of attraction to
-diffusion at fixed masses. For $S\le1$ all maximal solutions are global.
-For $S>1$ every trajectory blows up in finite time, even when the
-initial energy is undefined. At $S=1$ the peak stays within a fixed
-multiple of its initial value for bounded data. For directed attraction, stationary multipliers
-on the strongly connected components characterize the masses for which
-all data are global. Above threshold every bounded datum radial about
-one common center gives finite-time blow-up. Whether a nonradial
-global trajectory can coexist with such collapse remains open without balance. At threshold
-all bounded data stay uniformly bounded exactly when no critical
-component receives an external arrow. One pure diffuser can make the peak grow like $(1+t)^p$ for any prescribed $p>0$.
+For multispecies Keller--Segel systems on $\R^d$, $d\ge3$, with
+diffusion exponent $2-2/d$, we characterize the masses for which
+all data are global. The threshold is the largest reciprocal
+stationary multiplier of a strongly connected component. For
+instantaneous Newtonian signals we allow arbitrary directed
+attraction and integrable densities. Above threshold every trajectory
+collapses under detailed balance, and every bounded common-center
+radial datum collapses without balance. After adjoining independent
+critical sources to any supercritical component, we construct a
+nonradial stationary state at the same enlarged masses as the
+collapsing radial solutions. For diffusing signals without degradation
+we assume bounded integrable densities, a common signal time and a
+symmetric positive semidefinite weighted attraction matrix within
+each component. Arrows between components are arbitrary. Above
+threshold there are collapsing radial data. On an isolated
+supercritical component all radial data with compatible radial
+signals about the same center collapse. In both models, on the
+global side, a uniform linear peak bound holds exactly when no
+critical component receives an external arrow. For diffusing signals
+the estimate accounts for the initial signal sources. Neither
+model requires spatial moments.
 \end{abstract}
 
 \section{Introduction}\label{sec:1}
 
-Can two populations avoid collapse by starting far apart? Under
-detailed balance every supercritical trajectory collapses in finite
-time, even if the variance initially increases. For general directed
-attraction we determine precisely when \emph{all} data of given
-masses are global. Above that threshold we prove collapse for
-\emph{every} bounded datum radial about one common center. Whether a
-nonradial global orbit can occur at the same masses without balance
-remains open.
+Can two populations avoid collapse by starting far apart? For
+instantaneous Newtonian signals under detailed balance, every
+supercritical trajectory collapses in finite time, even if the
+variance initially increases. With directed attraction the placement
+of the populations can decide the outcome. Adjoin independent
+critical sources to a supercritical group and place the sources far
+apart. The group can split into stationary populations around them.
+Place all the populations radially about one point, keeping this
+enlarged graph and all masses fixed, and collapse is inevitable.
 
-A second question arises at equality. Can a population that feels
-no attraction change the long-time behavior of the others? A single
-arrow from it can preserve global existence while driving the peak
-of a critical group to infinity.
+What changes when the signal takes time to diffuse? The stationary
+equations stay the same. The force on a population now depends on
+the entire history of its sources. We identify a class of directed
+networks in which the stationary threshold still determines global
+existence for all bounded data. Equality raises a further question
+in both models. Can a single incoming signal preserve global
+existence while driving a critical population to arbitrarily high
+density?
 
-\subsection{The system and the solution class}
+\subsection{Instantaneous signals and integrable traces}
 Write $\omega=|B_1|$, $\sigma=d\omega=|\mathbb S^{d-1}|$ and set
 \[
  N(x)=\frac{|x|^{2-d}}{(d-2)\sigma},\qquad
@@ -187,8 +199,9 @@ initial densities radial about one common center.
 \end{enumerate}
 If $\Sdir(M)>1$, \emph{every} bounded datum radial about one common
 center gives finite-time collapse, with no monotonicity or central
-positivity requirement. Whether a nonradial global orbit can coexist
-with these collapsing orbits without balance remains open.
+positivity requirement. Theorem~\ref{thm:C} below constructs
+networks with additional sources for which the radial hypothesis
+cannot be dropped.
 
 If $\Sdir(M)<1$, every solution satisfies $B(t)\le C/t$ for $t>0$.
 For $\Sdir(M)\le1$, the bound \eqref{eq:3} holds for all bounded data
@@ -209,7 +222,7 @@ the strength of its input.
 \end{theorem}
 
 \Needspace{13\baselineskip}
-\paragraph{A cycle and a fourth population.}
+\paragraph{A cycle and a fourth population.}\label{cycle}
 Let $M_c$ denote the scalar critical mass for $D=\chi=1$. In
 dimension three take unit arrows $3\to1\to2\to3$ and no others.
 Put
@@ -227,6 +240,144 @@ with one arrow $4\to1$. Neither internal problem changes, so all
 solutions are still global at $\rho=1$. Yet some bounded data produce
 unbounded growth. Section~\ref{sec:5} explains how the other two
 rows respond to the input at vertex one.
+
+\subsection{Separated sources and isolated components}
+
+Write $P_i(z)=D_i m z^\theta/\theta$ for the pressure. Let $F_*$ be the unit scalar radial equilibrium of mass $M_c$ and peak one. An independent unit source has
+$D_s=\chi_{ss}=1$, mass $M_c$ and no external input. More generally,
+for $D_s,\chi_{ss}>0$, its stationary density and critical mass are
+\[
+ F_s=(D_s/\chi_{ss})^{d/2}F_*,\qquad
+ M_s=(D_s/\chi_{ss})^{d/2}M_c .
+\]
+Indeed multiplication by $b$ scales the pressure by $b^\theta$ and
+the Newtonian force by $b$. The balance requires
+$b^{1-\theta}=D_s/\chi_{ss}$.
+
+\begin{theorem}[Coexistence and rigidity for instantaneous signals]\label{thm:C}
+Fix a strongly connected component with $\lambda_C<1$. Adjoin
+finitely many independent unit sources, each feeding every row of
+$C$, leaving its internal coefficients and masses unchanged. One
+can choose their number and outgoing strengths so that the enlarged
+system \eqref{eq:1} admits a bounded compactly supported stationary
+vector. Every density in $C$ is nonradial about every point. For
+this same enlarged graph, coefficients and mass vector, every bounded
+common-center radial datum gives finite-time collapse.
+
+On a single isolated strongly connected component with an internal
+edge, every bounded stationary solution of positive finite masses is
+compactly supported and radial about a common center, with
+$\lambda_C=1$. If $\lambda_C<1$, there is no global solution of
+the form
+\[
+ u_i(x,t)=a(t)^{-d} f_i((x-y(t))/a(t)),\quad
+ f_i\in L^1\cap L^\infty,\quad a>0,\quad a,y\in C^1 .
+\]
+\end{theorem}
+
+The construction in \sect{sep} also gives a five-population example
+with an irreversible three-cycle. The existence of a global orbit
+whose shape changes on an isolated, unbalanced supercritical
+component remains open here.
+
+\subsection{Diffusing signals without degradation}\label{parclass}
+
+Keep the population equation, replacing $V_i$ by $v_i$, and solve
+\begin{equation*}\tag{P}\label{heat}
+ \partial_t u_i=D_i\Delta u_i^m-\nabla\cdot(u_i\nabla v_i),
+ \qquad \tau_i\partial_t v_i=\Delta v_i+\sum_j\chi_{ij}u_j,
+ \qquad \tau_i>0 .
+\end{equation*}
+We use nonnegative $u_i^0\in L^1\cap L^\infty$ and $v_i^0=N*g_i^0$
+with possibly signed $g_i^0\in L^1\cap L^\infty$. This includes
+smooth compact signals. We distinguish \emph{zero initialization}
+$v_i^0=0$ and \emph{instantaneous initialization}
+$v_i^0=V_i[u^0]$, using the actual coefficients on the whole graph.
+In both cases the signals evolve for $t>0$.
+
+We use the same distributional population equation, strong $L^1$
+traces, boundedness and Sobolev conditions as before, now on every
+compact lifespan interval \emph{including zero}. The signals are
+given by the whole-space heat formula in \sect{heatsol}. Maximality,
+the peak $B$ and collapse refer to the populations as above. Put
+\[
+ B_*=\max_i\big(\|u_i^0\|_\infty+\|g_i^0\|_\infty\big).
+\]
+Constants in the linear estimate below depend only on dimension,
+coefficients (including the signal times), masses and upper bounds
+for the $\|g_i^0\|_1$. For either prescribed initialization the
+masses and coefficients control the last bounds and $B_*\le C B(0)$.
+
+For each strongly connected component $C$ assume that
+$\tau_i=\tau_C$ there and that some $w_i>0$ give
+\[
+ A=(w_i\chi_{ij})_{i,j\in C}=A^T,\qquad A\succeq0.
+\]
+We call such a component a block. The second condition concerns
+the quadratic form. The entries remain nonnegative. We allow
+different times in different blocks, arbitrary arrows between
+blocks, and singular matrices, including the zero matrix of a
+loopless singleton. Set $S_C=1/\lambda_C$ as in
+Theorem~\ref{thm:B}. It is the quotient \eqref{eq:2} using only
+internal arrows. Write $S=S_C$ on one block.
+
+Choose vectors $r_i$ spanning $\R^{\operatorname{rank}A}$ with
+$r_i\cdot r_j=A_{ij}$. On an isolated block the initial signals
+are \emph{compatible} if $w_i v_i^0=r_i\cdot(N*g)$ for a single
+integrable bounded vector field $g$ in that space. For instantaneous
+initialization take $g=\sum_j r_j u_j^0$. Zero signals are also
+compatible. When $A$ is positive definite every allowed signal is
+compatible. Radial signals have a radial representative $N*g$
+by the spanning property.
+
+\begin{theorem}[One parabolic block]\label{thm:D}
+For \eqref{heat} on an isolated block there is a unique maximal
+solution for every datum just specified. It conserves masses, and
+every finite maximal time is a collapse time.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $S\le1$, every solution is global and
+$\sup_{t\ge0}B(t)\le C B_*$. This includes arbitrary allowed
+initial signals and nonradial populations.
+\item If $S>1$, every bounded datum radial about one common
+center with compatible initial signals radial about that center
+collapses in finite time, without an energy sign assumption.
+In particular this holds for zero initialization and for
+instantaneous initialization separately.
+\end{enumerate}
+\end{theorem}
+
+For a single self-attracting population $S=(M/M_s)^{2/d}$.
+For several species a rank-one matrix $A_{ij}=a_i a_j$ with
+$a_i>0$ allows unequal masses and diffusivities. For a pair with only cross-attraction the weighted matrix
+is indefinite. Theorem~\ref{thm:A} applies to the instantaneous
+problem, while the parabolic block hypothesis fails.
+
+\begin{theorem}[Directed networks of parabolic blocks]\label{thm:E}
+Under the block assumptions above, the existence, uniqueness,
+mass conservation and finite-endpoint assertions of
+Theorem~\ref{thm:D} hold on the entire network. With
+$\Sdir=\max_C S_C$ the following statements hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item All bounded data of the prescribed masses are global if and
+only if $\Sdir\le1$. If $\Sdir>1$, there exist common-center
+radial data giving finite-time collapse.
+\item If $\Sdir\le1$, the estimate
+$\sup_{t\ge0} B(t)\le C B_*$ holds uniformly over data if and
+only if no block with $S_C=1$ receives an arrow from another block.
+\end{enumerate}
+Both assertions remain true when all initial signals are required
+to vanish, and separately when all must be instantaneous. In either
+restriction the bound is $C B(0)$.
+\end{theorem}
+
+In part (ii) failure of the estimate means arbitrarily large
+amplification across data. For a single trajectory we give a
+separate result with instantaneous initialization. Take exactly
+one independent unit source and one critical block, with just one
+arrow between them, of any positive strength from the source into
+one row. Proposition~\ref{grow} gives a solution with
+$B(t)\to\infty$ as $t\to\infty$. The two signal times are arbitrary.
+The same conclusion holds with the scaled source $F_s$ above.
 
 \subsection{Relation to earlier results}
 For two species with only cross-attraction, both positive
@@ -306,6 +457,37 @@ problem has linear diffusion and logarithmic interaction. Here the
 compact edges of the critical equilibria let a dilation dominate
 even a density that puts its entire mass in a set of finite volume.
 
+\paragraph{The parabolic signal.}
+For the scalar equation, Blanchet and Lauren\c{c}ot
+\cite[Theorem~1]{BLpar} construct global weak solutions strictly
+below the critical sensitivity, allowing zero degradation. Their
+construction starts with finite second moment, integrable $m$th
+power and an $H^1$ signal. With positive degradation in the whole
+space, Lauren\c{c}ot and Mizoguchi
+\cite[Theorem~1.1 and Remark~1.3]{LM} prove blow-up for radial
+negative-energy data in dimensions three and four and discuss the
+changes needed at zero degradation. Ishige, Lauren\c{c}ot and
+Mizoguchi \cite{ILM} study the behavior at a finite blow-up time.
+Lin and Wang \cite{LW} consider positive degradation and the
+intermediate range $2d/(d+2)<m<2-2/d$. Here the signal has no
+degradation. Its time derivative has no sign on a population
+superlevel set. Even in the scalar problem we need to control both
+the scale at equality and the delayed force on a highly concentrated
+core above threshold.
+
+The scale estimate uses stability of the sharp mass inequality.
+In the scalar case Carlen, Lewin, Lieb and Seiringer
+\cite[Theorem~1]{CLLS} control the squared $L^2$ distance of the
+$m/2$ powers to the family of optimizers, taking their kernel
+exponent to be $d-2$. In dimension three Eriksson
+\cite[Theorems~1--2 and Proposition~3]{Eriksson} studies the sharp
+local remainder at the Chandrasekhar mass, with free or fixed scale
+and with exterior mass allowed. Our estimate on a bounded density
+and energy range uses the separate mass constraints of a connected
+group. Its supports can have different radii. We identify the joint
+translations and dilation as the entire kernel and estimate distant
+mass by the energy deficit.
+
 \subsection{Structure of the proof}
 Translating the populations independently preserves the mass above
 every density level, but it changes the force. For upper bounds we
@@ -345,6 +527,24 @@ Only then can one exclude concentration at successively smaller scales
 
 Section~\ref{sec:9} uses a single fixed cutoff in expanding coordinates
 to rule out every global balanced supercritical trajectory.
+
+The interval calculation also has a one-sided use. At the extreme
+center of a superlevel interval every incoming population pulls
+in the same direction. In \sect{sep} this yields rigidity on an
+isolated component and explains the role of the independent sources.
+
+For \eqref{heat}, Sections~\ref{heatsol}--\ref{energy} first control
+the population peak by its diffusion energy. At equality the energy
+deficit can vanish along an entire family of dilations. Sections~\ref{stability}--\ref{cross}
+use the stability estimate and a corrected moment to rule out
+passage from one concentration scale to a much smaller one.
+Sections~\ref{radial}--\ref{low} establish radial estimates and
+settle dimensions three and four. For $d>4$ the signal lag is more
+singular at the origin. In Sections~\ref{compact}--\ref{unit} we
+track the dilations of the groups that retain mass after rescaling.
+Finally \sect{network} treats the input from other blocks, including
+the distinction between a family of large peaks and divergence
+along one trajectory.
 
 \section{Comparison at all density levels}\label{sec:2}
 
@@ -861,7 +1061,7 @@ external bound is continuous. This gives $B(t)\le C''/t$. For an integrable trac
 start at any $t_0>0$ and let $t_0\downarrow0$. The constants do not depend on initial
 heights.
 
-\subsection{Enclosed masses for radial solutions}
+\subsection{Enclosed masses for radial solutions}\label{enclosed}
 
 For bounded data radial about one common center, uniqueness preserves this symmetry.
 Translate that center to the origin. Put $H_i(s,t)=\int_{B_r}u_i(t)$, $s=\omega r^d$.
@@ -1005,7 +1205,8 @@ Under balance every supercritical trajectory collapses, as proved
 in Sections~\ref{sec:7}--\ref{sec:9}. Without balance the threshold
 decides when \emph{all} data are global. Above it \sect{sec:4} gives
 collapse for every bounded datum radial about one common center.
-Coexistence with a nonradial global orbit remains open. Here we work
+The enlarged systems of Theorem~\ref{thm:C} also admit stationary
+states above threshold. Here we work
 entirely at $\Sdir=1$, where every trajectory is global. We show how
 even one arrow into a critical component prevents a uniform bound
 for all bounded data.
@@ -1178,7 +1379,7 @@ scalar critical population and a single external diffuser already suffice. This 
 the last assertion of Theorem~\ref{thm:B}.
 
 \section{Initial traces, smoothing and continuation}\label{sec:6}
-We prove the solution statements used in both theorems for arbitrary
+We prove the solution statements for \eqref{eq:1} with arbitrary
 nonnegative sensitivities. We first construct a solution bounded
 down to time zero for bounded data. The comparison of \sect{sec:2}
 on such intervals will give a common lifespan for truncations of an
@@ -1404,7 +1605,7 @@ field integrate by parts to obtain
 \]
 This follows by spatial cutoff since $\nabla\phi_i\in H^1$ by
 Plancherel. Thus
-\begin{equation}\label{eq:16}
+\begin{equation}\label{logdrift}
  Y'\le C B_*(1+|\log\delta|)Y+C B_*^{3/2}\delta\sqrt Y .
 \end{equation}
 
@@ -1427,7 +1628,7 @@ positive lower bound for the lifespan from those traces, of order
 $1/(1+B(t_j))$. Uniqueness on the overlap would extend the solution.
 This proves divergence as a limit at every finite maximal endpoint.
 
-\subsection{A common small comparison at high levels}
+\subsection{A common small comparison at high levels}\label{high}
 
 We return to $K=d^2\omega^{2/d}$. Work first on an interval of boundedness with left
 endpoint denoted time zero. Put $A=1+\max_i\sum_j\chi_{ij}$ and $a(t)=a_0/(1-Aa_0t)$
@@ -1558,7 +1759,7 @@ is bounded by $C B(\tau)\int \min(u_i,R)^m\le C B(\tau)\int G_R(u_i)$. Gronwall 
 monotone convergence give $\int u_i(t)^m\le \exp(Ct^{1-a})\int (u_i^0)^m$ for small
 $t$. Weak convergence and uniform convexity give strong $L^m$ continuity at zero.
 Hence $Y\to0$ by interpolation and Hardy--Littlewood--Sobolev, since $1<2d/(d+2)<m$.
-The Osgood coefficient after \eqref{eq:16} is integrable by \eqref{eq:21}, proving
+The Osgood coefficient after \eqref{logdrift} is integrable by \eqref{eq:21}, proving
 uniqueness. For a general $L^1$ trace, the weaker $tB(t)\to0$ alone does not justify
 this step. For bounded traces this identifies every solution with the bounded
 construction on its initial interval. Starting the unique bounded continuation at a
@@ -1593,7 +1794,7 @@ concentration information for all-time control.
 
 We now prove the remaining part of Theorem~\ref{thm:A}. Fix a
 connected supercritical component. It has no exterior arrows under
-balance. From this point all sums and masses refer to this component.
+balance. Until the end of \sect{sec:9}, all sums and masses refer to this component.
 Start at any strictly positive time, now called zero. Both energies
 are then finite. This restart matters even for radial traces. For
 example, give each row the prescribed mass by normalizing
@@ -1608,7 +1809,7 @@ contribute at least a positive constant to $W$. Thus both $U$ and
 $W$ are infinite initially. The second term has infinite first and
 second moments and exterior mass of order $1/\log R$.
 
-\subsection{Dissipation after restart}
+\subsection{Dissipation after restart}\label{dissipate}
 Use the weighted potential $V_i^w[f]=w_i V_i[f]$ and write
 \[
  g_i=\frac{k_i m}{\alpha}\nabla f_i^\alpha-\sqrt{f_i}\nabla V_i^w[f],\quad
@@ -1860,7 +2061,7 @@ same geometric exponents. A final application of \eqref{eq:27} from $A+2$ to $A+
 gives \eqref{eq:24}.
 \end{proof}
 
-\subsection{A paired virial identity and negative energy}
+\subsection{A paired virial identity and negative energy}\label{pairvir}
 Define the defect
 \[
  L_R=(d-2)F+\sum_i\int X_R\cdot\sqrt{f_i}g_i .
@@ -1886,13 +2087,13 @@ $2R$. For the reverse bound any contributing pair with
 $|x-y|<R/2$ has both radii larger than $3R/2$. By \eqref{hls}
 the near cost is bounded by $C\mathcal P(3R/2)$, and the remaining
 pairs cost $CR^{2-d}$ by mass. Thus
-\begin{equation}\label{eq:29}
+\begin{equation}\label{defectbounds}
  -C\{\mathcal P(3R/2)+R^{2-d}\}\le L_R\le C\mathcal P(2R).
 \end{equation}
 
 Suppose $F(u(0))=-y_0<0$. Then $y(t)=-F(u(t))\ge y_0$, $y'=D$. In physical time
 $J_R^\prime=-\sum_i\int X_R\cdot\sqrt{u_i}g_i=(d-2)F-L_R$. As long as
-$\mu(R)\le\mu_0$, \eqref{eq:26} with $a=3R/2,b=R$ and \eqref{eq:29} give
+$\mu(R)\le\mu_0$, \eqref{eq:26} with $a=3R/2,b=R$ and \eqref{defectbounds} give
 \[
  J_R'\le -(d-2)y+C(R^{2-d}+D^\beta).
 \]
@@ -2088,7 +2289,6 @@ mass. Their product would give a fixed positive lower bound in
 \eqref{pairscale}. This works also for two independent samples on a
 self-edge and avoids passing a singular kernel through the limit.
 By connectivity there is a common center coordinate $c_e$. For $r>0$,
-
 every fixed box corresponds eventually to intervals inside
 $B_{2R_\ell}$. There the confinement product with this choice of $B$
 is $(e\cdot y_\ell+r_\ell c)^2$. Its integral tends to zero by the
@@ -2415,7 +2615,7 @@ Primes denote $\tau$ derivatives. The first identity follows from scaling $F$ by
 $l^{d-2}$, $D$ by $l^{2d-2}$ and $dt/d\tau=l^d$. The second tests the rescaled
 equation against $\Phi_R$ minus its exterior constant, using mass conservation. Thus
 it needs no integrability of $|x|f_i$. For the last line expand $D_{X_R}$, use the upper
-bound in \eqref{eq:29}, and observe that
+bound in \eqref{defectbounds}, and observe that
 $|X_R|^2-x\cdot X_R=|x|^2\psi(\psi-1)\le0$.
 
 Take $c,\delta,R_0$ from \eqref{eq:30}, then decrease $\delta\le\mu_0$ until
@@ -2520,40 +2720,2323 @@ finite second moment and can be chosen nonradial. By \eqref{virial} its
 variance initially increases. Splitting each species this way works
 even for a single population with self-attraction.
 
-\section{Scope of the results}\label{sec:10}
+\section{Separated equilibria and rigidity}\label{sep}
 
-Under detailed balance the reciprocal multiplier equals the
-variational threshold. A critical component then has no incoming
-arrows. Scaling a critical stationary profile gives arbitrarily high stationary peaks
-at the same masses. Thus at equality the dependence on initial concentration in
-\eqref{eq:3} cannot be removed, and a universal decaying estimate would be false. In
-the directed example of \sect{sec:5} the peak grows along a single trajectory from
-fixed bounded data.
+We prove Theorem~\ref{thm:C}. A radial lower comparison uses the
+mass of every population in balls about one point. To make this
+comparison fail for stationary data, we split each target between
+several disjoint balls. Independent critical sources keep the pieces
+in place. The constants of integration in the pressure equation may
+then differ from one ball to another.
 
-The model in \eqref{eq:1} uses $-\Delta V_i=\sum_j\chi_{ij}u_j$ in \eqref{eq:6} and
-Newton's instantaneous law in \eqref{eq:11}. For $\tau v_t-\Delta v=u$ the entropy
-calculation would contain a further term $-\tau h\int_{u>h}v_t$, with no sign provided
-by \eqref{eq:5}. No fully parabolic dichotomy or counterexample to it is inferred. The
-result concerns density suprema and bounded lifespans. It makes no claim about
-Aronson--B\'enilan lower bounds, convergence to one equilibrium, rates of finite-time
-collapse, or continuation past collapse.
+\subsection{Independent critical sources}
 
-The fully parabolic dynamics in \cite{BLpar}, bounded domains
-and interactions with faster decay at infinity \cite{Bed} require
-different arguments. In a collapsing system only the maximum need diverge.
-For example, an isolated pure diffuser remains bounded.
-Our statements concern strong $L^1$ density
-traces. They do not address arbitrary initial measures or uniqueness
-from general $L^1$ data.
+Let $F_*$ be the scalar stationary profile with $D=\chi=1$ and peak one, of
+radius $R$ and mass $M_c$. Its existence and uniqueness at this normalization
+follow from \sect{sec:3}. Equivalently solve $p''+(d-1)p'/r=-(\theta
+p/m)^{1/\theta}$ from $p(0)=m/\theta,\ p'(0)=0$ to the first zero, and set
+$F_*=(\theta p/m)^{1/\theta}$ there, zero beyond. Write $V=N*F_*$, $c=V(R)$,
+$p_0=m/\theta$, $\nu=1/\theta$. Then
+\[
+ (V-c)_+=p_0 F_*^\theta,\qquad
+ g=c-V(2R)>0.
+\]
+Choose $C_0=\nu\,2^{\nu-1}/p_0$ and $\eta>0$ smaller than $\min(g/4,p_0/4,1/(8
+C_0))$. Take $K\ge2$ centers $x_l=lL e_1$ and add one scalar source
+$F_*(\cdot-x_l)$ at each, with no other input. Each source has an edge of
+strength $D_i b_i^\theta$ to each target $i$, where $b_i=M_i/(K M_c)$. Put
+$a_{ij}=\chi_{ij} b_j/(D_i b_i^\theta)$ for the internal edges. Let
+$B_l=B_{2R}(x_l)$, $\Omega=\bigcup_l B_l$. Write
+\[
+ H=\int_{B_{4R}} N,\quad J=|B_{2R}|,\quad n_L=N((L-4R)e_1).
+\]
+First choose an integer $K\ge2$ for which $2(H+1)\max_i\sum_j a_{ij}<\eta/2$.
+This works since $a_{ij}=O(K^{-2/d})$. Next choose an integer $L>8R$ with $KJ
+n_L<1$ and $K M_c n_L<\eta/2$.
+
+For inputs $0\le h_i\le2$ on $\Omega$, extended by zero, form on $B_l$
+\[
+ B_{il}[h](x)=V(x-x_l)+\sum_{k\ne l}V(x-x_k)
+                 +\sum_j a_{ij}(N*h_j)(x).
+\]
+The increment above the first term is between zero and $\eta$. The Lipschitz
+constant of this map in the vector supremum norm is at most $(H+1)\max_i\sum_j
+a_{ij}$, by the near ball and distant ball bounds. Choose the unique $c_{il}$
+giving
+\[
+ (\mathcal T h)_i(x)=\left[(B_{il}[h](x)-c_{il})_+/p_0\right]^\nu,
+ \qquad \int_{B_l}(\mathcal T h)_i=M_c.
+\]
+Indeed the mass is continuous and strictly decreasing while positive, and $c\le
+c_{il}\le c+\eta$ by comparison with the translated scalar solution. The root
+changes by at most the supremum change of its potential. The output differs
+from the translated profile by at most $C_0\eta$, vanishes in a fixed collar of
+each boundary, and the Lipschitz constant of $\mathcal T$ is at most
+$2C_0(H+1)\max_i\sum_j a_{ij}<1/2$.
+
+In particular $\mathcal T$ preserves the closed box $0\le h_i\le2$
+in $L^\infty(\Omega)^n$. Its iterates from zero converge to the
+unique fixed point $h$ in this box. Set $u_i=b_i h_i$. Each target
+has mass $K b_i M_c=M_i$. On its positive set in $B_l$,
+\[
+ P_i(u_i)=V_i[u]-D_i b_i^\theta c_{il},
+\]
+including the new sources in $V_i$. The pressures are Lipschitz on each closed
+ball. The collar allows zero extension, and the powers $u_i^m,u_i^\alpha$
+belong to $H^1$ because $m,\alpha>\theta$. The flux vanishes almost everywhere,
+hence distributionally. Each target has positive density at all centers and
+vanishes between the separated balls. If a target were radial, every
+sphere on which its density is positive would lie in one ball by
+connectedness. Its center would belong to that ball by convexity.
+Two disjoint balls of positive mass rule this out. Each added source
+has multiplier one, and the internal problem on $C$ is unchanged.
+Thus Theorem~\ref{thm:B} gives radial collapse for exactly the
+same enlarged graph and masses.
+
+\paragraph{Explicit parameters for the cycle.}
+Take $d=3$, unit arrows $3\to1\to2\to3$, $D=(27,1/2,8/3)$ and $M=2(1,8,27)M_c$. The component multiplier is $2^{-2/3}$ by \sect{sec:1}. For a prescription using only the radius of one scalar profile, take
+\[
+ U_*=\max(2,\lceil R\rceil),\qquad \eta=1/(64U_*),\qquad
+ K=2(64U_*^2)^3,\qquad L=4U_*+256K U_*^4.
+\]
+In these units $p_0=4$ and $C_0=3$. Since $F_*\le1$, its pressure stays above
+$4-r^2/6$ up to the edge. In particular $R>1$, and $M_c\ge
+(4\pi/3)(23/24)^3>\pi$. Hence $g=M_c /(8\pi R)>1/(8U_*)$. Each internal row sum
+is $(2/K)^{2/3}=1/(64U_*^2)^2$. Using $H=8R^2$, $M_c\le 4\pi U_*^3/3$ and
+$J\le32\pi U_*^3/3$ verifies all the required strict inequalities.
+The same stationary vector
+solves \eqref{heat} with frozen instantaneous signals for any signal times. The
+radial collapse assertion here concerns \eqref{eq:1}, since the internal cycle
+does not satisfy the block hypotheses.
+
+One may replace the upper bound $U_*$ throughout by $256$ without finding the
+first zero numerically. If $R\ge256$, put $A(r)=-r^2p'(r)$. From $p\ge4-r^2/6$,
+$A(4)\ge\int_0^4 s^2(1-s^2/24)^3\,ds=49472/8505$.
+For $4\le r\le64$ monotonicity of $A$ gives $p(r)\ge3A(r)/(4r)$ by integrating
+to $4r$, hence $A'\ge27A^3/(4096r)$. It follows that
+$0<A(64)^{-2}\le A(4)^{-2}-(27/2048)\log16<0$
+using $\log2>2/3$ by strict Jensen on $[1,2]$. This contradiction bounds $R$.
+
+\subsection{A five-population example}\label{five}
+
+For the three-cycle one can keep the graph small by giving up the contraction
+proof. In dimension three take the same arrows and diffusivities, and now take
+\[
+ \rho=128/125,\quad M=\rho(1,8,27)M_c,\quad
+ b=(\rho/2)(1,8,27),\qquad t=(\rho/2)^{2/3}=16/25.
+\]
+Use two independent scalar sources $F_*$ at $x_1=0,x_2=Le_1$, each feeding row
+$i$ with strength $(1-t)D_i b_i^\theta$. Then every internal normalized row sum
+is $t$, while $\lambda_C=\rho^{-2/3}<1$. Seek all three targets in the form
+$b_i g$ with one common two-lobed profile $g$. Let $g_l$ be the restriction to
+the ball $B_l$ above, with mass $M_c$ on each ball. Write
+\[
+ U_0(g)=\theta^{-1}\int g^m,\quad W_0(g)=\tfrac12\int g(N*g),\qquad
+ V_l=V(\cdot-x_l).
+\]
+For $L>8R$, minimize on these balls
+\[
+ U_0(g)-t W_0(g)-(1-t)\int (V_1+V_2)g .
+\]
+This is a scalar constrained problem. Every minimizing density produces a
+stationary vector for all sufficiently large finite $L$. Here is why the ball
+boundaries do not act as artificial walls.
+
+On a single ball, writing $F_l=F_*(\cdot-x_l)$, its part of the functional is exactly
+\[
+ (U_0-W_0)(g_l)+(1-t)W_0(g_l-F_l)-(1-t)W_0(F_l).
+\]
+The first two terms are nonnegative by the scalar critical inequality and
+positive definiteness of the Newtonian form. Their common zero is uniquely
+$F_l$. The single-ball functional is also at least $(1-t)U_0(g_l)-C$ by
+boundedness of $V_l$. All between-ball terms are $O(1/L)$ uniformly by the
+masses. Hence minimizing sequences are bounded in $L^{4/3}$, and a minimizer
+exists by weak compactness. For the interaction, the near-diagonal kernel has
+vanishing $L^2$ norm as the cutoff shrinks, sufficient by Young's inequality
+for the $L^{4/3}$ pair. The remaining kernel can be taken continuous on the
+bounded product, giving weak continuity.
+
+As $L\to\infty$, compare to $F_1+F_2$. Every minimizer, in the coordinates of
+each ball, converges weakly to $F_*$ by the preceding decomposition. The
+diffusion integrals also converge, hence the convergence is strong in
+$L^{4/3}$. The first variation as in \sect{stability} gives on each ball
+\[
+ g_l=\left[(t N*g+(1-t)(V_1+V_2)-c_l)_+/4\right]^3 .
+\]
+The potentials in parentheses before subtraction of $c_l$ converge in $L^6$ on
+that ball to the translated $V$. Indeed the local kernel belongs to $L^{12/5}$,
+with $1+1/6=3/4+5/12$, and the distant terms tend to zero uniformly. Thus
+$c_l\to c$ by the strictly decreasing positive mass relation, testing fixed
+offsets to either side of $c$. The formula gives strong $L^2$ convergence of
+the densities, whence uniform convergence of the potentials by the local $L^2$
+kernel bound. The densities are then bounded and their potentials have bounded
+gradient by kernel splitting. In particular the densities vanish on the collars
+$3R/2\le |x-x_l|\le2R$ for all sufficiently large $L$. Extension by zero gives
+the pressure equations and zero flux as before. At the same parameters and
+masses Theorem~\ref{thm:B} gives radial collapse. This example uses only five
+populations, and the preceding contraction construction gives a prescribed
+convergent iteration when an explicit choice of orbit is preferred.
+
+\subsection{Rigidity on an isolated component}\label{rigid}
+
+Consider now an isolated component with an internal edge. Suppose a
+global solution has a single bounded shape,
+\[
+ u_i(x,t)=a(t)^{-d} f_i((x-y(t))/a(t)),\qquad a>0,\qquad a,y\in C^1,
+\]
+with $f_i\in L^1\cap L^\infty$. We use neither compact support nor
+a moment bound. A positive time of Sobolev regularity supplies
+$f_i^m,f_i^\alpha\in H^1$.
+
+In the profile variable the distributional equation is
+\[
+ \operatorname{div}\big(f_i\nabla(P_i(f_i)-V_i[f]+c\cdot x+\kappa |x|^2/2)\big)=0,
+\]
+where $c=a^{d-1}y'$ and $\kappa=a^{d-1}a'$ by $dm+2=2d$.
+Here $f_i\nabla P_i$ means $D_i\nabla f_i^m$. Testing first gives
+the identity for almost every time and then for all times by
+continuity of the coefficients. Both $c$ and $\kappa$ are constant. Otherwise
+subtract two snapshots to get invariance of a finite nonzero density under a
+nontrivial translation or a dilation about a point. Indeed test the resulting
+zero divergence against compact tests transported by that affine flow. Disjoint
+translates of a positive-mass slab or disjoint dilates of a positive-mass
+annulus give a contradiction. Thus $a^d$ is affine in time and $\kappa\ge0$ by
+global existence. For $\kappa>0$ shift the profile origin to remove $c$.
+
+The flux vanishes in each row. To see this use the pressure truncation
+$P_{i,\delta}=(P_i-\delta)_+$, which is locally $H^1$ since $f_i^\alpha$ is. If
+$\kappa=0$, test with $P_{i,\delta}-V_i+c\cdot x$ times a large ball cutoff.
+The flux belongs to $L^1\cap L^2$, since $\sqrt{f_i}\nabla
+P_i=(mD_i/\alpha)\nabla f_i^\alpha$ on positive bands. The cutoff error
+vanishes even for the linear term by the $L^1$ tail of the flux. After removing
+the cutoff let $\delta\downarrow0$ by weighted square integrability. If
+$\kappa>0$ test instead with
+$\min(P_{i,\delta}-V_i+\kappa|x|^2/2-A,0)$.
+The test has uniformly compact support for each $A$. Let $\delta\downarrow0$ at
+regular levels $A$ (avoid the at most countably many positive-measure levels),
+then let $A\to\infty$. In either case the weighted squared gradient is zero.
+Consequently $P_i$ has a locally Lipschitz representative by taking limits of
+$P_{i,\delta}$ with locally bounded gradients. On each positive component
+\[
+ P_i(f_i)=V_i[f]-c\cdot x-\kappa |x|^2/2-C_{i,\rm comp}.
+\]
+
+\paragraph{Compactness of support.}
+Both $V_i$ and $\nabla V_i$ vanish at spatial infinity, by splitting the
+kernels using boundedness and tightness. For $\kappa>0$ the radial derivative
+of the pressure on its positive set is at most $-1$ outside a sufficiently
+large ball. For $\kappa=0$ and $c\ne0$ its derivative in direction $c/|c|$ is
+at most $-|c|/2$ there. Starting at a positive point and following the opposite
+direction, the pressure increases and cannot meet a zero before entering the
+ball. Bounded pressure therefore bounds the distance of every positive point to
+the ball.
+
+For the stationary case each component constant is strictly positive. A
+nonpositive constant would preclude any finite boundary since $V_i>0$, so that
+the component would be all of space. A positive amount of input in a fixed ball
+would then give $f_i\gtrsim |x|^{-d}$ at infinity. In particular $P_i\le V_i$
+everywhere. We need the stronger far-field conclusion
+\[
+ \max_i f_i(x)\le C|x|^{-d},\qquad
+ \partial_r V_i(x)=-\frac{\sum_j\chi_{ij} M_j+o(1)}{\sigma |x|^{d-1}}
+ \quad (|x|\to\infty)
+\]
+uniformly in direction. Fix a distant $x$ and take the maximum $A$ of
+$s(z)^d\max_j f_j(z)$ on the closed ball of radius $|x|/2$ around $x$, where
+$s$ denotes distance to its boundary. If $A>0$, take a maximizing point $z$ and
+put $s=s(z)$. On $B_{s/2}(z)$ all densities are bounded by $2^d A/s^d$ and have
+total mass at most $\varepsilon=\sum_i\int_{|y|\ge |x|/2}f_i(y)$. The Newtonian
+bound for this near part is $C\varepsilon^{2/d}(A/s^d)^\theta$ by kernel
+splitting. The rest costs $C s^{2-d}$. Evaluating $P_i\le V_i$ in a maximizing
+row and multiplying by $s^{d-2}$ yields
+\[
+ A^\theta\le C\varepsilon^{2/d}A^\theta+C .
+\]
+Absorption gives the density bound at $x$. For the derivative, the part
+$|y-x|<|x|/2$ now costs $C\varepsilon^{1/d}|x|^{1-d}$ by the gradient kernel
+split. On its complement the rescaled gradient kernel is uniformly bounded and
+on each fixed source ball tends uniformly to $-x/(\sigma |x|)$. Tightness
+proves the stated asymptotic.
+
+Thus outside a common ball of radius $R_0$ every positive pressure decreases
+strictly along outward rays. Each exterior positive point belongs to a
+component meeting the closed ball. Any component meeting this ball with
+constant below $\min_{\overline B_{R_0}} V_i>0$ must contain the whole ball, by
+the absence of any boundary there. At most one such component exists in each
+row and its constant is positive. Hence the constants of all components
+reaching outside have a common positive lower bound. Decay of $V_i$ proves
+compact support.
+
+\paragraph{Symmetry and absence of translation.}
+Fix a unit vector $e$. Consider the component intervals of positive superlevels
+of the densities on lines parallel to $e$ as in \sect{interval}. Write $b$ for
+their centers in the $e$ coordinate, and $C$ for the supremum of their centers
+over species, lines and levels. On a component interval $I$, averaging
+$\partial_e V_i$ gives $c\cdot e+\kappa b$ by equal endpoint pressures. An
+input interval of center $b'$ contributes an attractive force of sign $b'-b$ by
+the uniform-interval calculation in \sect{interval}. For distinct centers the
+magnitude of the averaged force per unit input mass is at least $|b'-b|/(\sigma
+D^d)$, where $D$ is the diameter of a common containing ball. This follows by
+integrating the odd longitudinal kernel against the symmetric nonincreasing
+density of the difference of two centered uniform intervals, pairing opposite
+signs. Transverse coincidence can be discarded as a null set of input lines.
+
+Take intervals in a fixed row approaching $C$. Contributions of centers above
+the chosen center tend to zero. Indeed replace the force kernel by
+$z/(\sigma\max(|z|,\delta)^d)$ everywhere at cost $O(\delta)$ uniformly by
+bounded density, including for the subcollection of inputs above the center.
+Its interval average vanishes at equal centers and is Lipschitz in the center
+difference for fixed $\delta$. First let the centers approach $C$, then
+$\delta\downarrow0$. Thus $c\cdot e+\kappa C\le0$. If $c\ne0$ choose $e=c/|c|$
+to contradict this. For $\kappa>0$, applying the estimate also to $-e$ forces
+every center to be zero.
+
+If $c=0$ and $\kappa=0$, any input species with positive interval weight
+strictly below $C$ would give a strictly negative contribution in the limiting
+row, a contradiction. Consequently almost every interval of each input is
+centered at $C$. Each such species now supplies intervals attaining $C$, and
+propagation backwards around directed paths covers the graph. Only one row is
+tested at a time, so no detailed balance is required.
+
+Layer cake gives reflection symmetry and monotonicity on those lines. Applying
+this in all directions gives radial nonincreasing profiles about the common
+barycenter. In the stationary case the pressure equations and positive masses
+give strict decrease on the interiors, hence multiplier one by \sect{sec:3}. In
+the expanding case a global radial orbit at supercritical masses contradicts
+Theorem~\ref{thm:B}. This proves the rigidity assertion of Theorem~\ref{thm:C}.
+In particular introducing arbitrarily weak return edges in the separated
+construction cannot give an isolated supercritical stationary example.
+
+\section{Bounded solutions with a diffusing signal}\label{heatsol}
+
+The instantaneous proof uses $-\Delta V_i$ at each population
+height. For a heat signal the term involving $\partial_t v_i$
+has no fixed sign. A bound on the drift itself will suffice for
+the local construction.
+
+We turn to \eqref{heat}. Local existence, uniqueness and continuation
+under a bound on the running peak require only $\chi_{ij}\ge0$
+and $\tau_i>0$. The heat formula is
+\[
+ v_i(t)=e^{t\Delta/\tau_i}v_i^0+
+ \int_0^{t/\tau_i} e^{s\Delta}\sum_j\chi_{ij}u_j(t-\tau_i s)\,ds .
+\]
+For any such bounded solution the signal gradient is bounded on compact time
+intervals. The initial gradient is bounded by splitting the Newtonian kernel at
+one. For the integral use the $L^1$ norm $C s^{-1/2}$ of the differentiated
+heat kernel near zero and its $L^\infty$ norm $C s^{-(d+1)/2}$ at infinity. The
+signals are in $C_t\dot H^1_x$ with $v_t,\Delta v\in L^2_{t,x}$ on these
+intervals, by the heat energy estimate against $-\Delta v$ or Fourier
+truncation. The representative in $L^{2d/(d-2)}$ fixes additive constants.
+
+\subsection{An upper bound from a bounded drift}\label{drift}
+
+For one row write $G=\|\nabla v\|_{L^\infty_{t,x}}$. As in \sect{sec:2} let
+$C(h,t)=\int(u-h)_+$, $s(h,t)=|\{u>h\}|$ and $P(s)$ be the perimeter of a ball
+of volume $s$. For any fixed $z>0$, near a level where $2Dm h^\theta z>hG$,
+\begin{equation}\label{driftlevel}
+ C_t\le Dm h^\theta z^2 C_{hh}
+             -(2Dm h^\theta z-hG)P(s(h,t)).
+\end{equation}
+Indeed the drift in the positive-band test costs $hG$ times the level perimeter
+by coarea. Use the square inequality before isoperimetry, keeping the full
+height measure as in \eqref{eq:6}.
+
+For $h\ge H/2$ compare with $q(r)=H(1-r/R)_+^{1/\theta}$.
+Its positive-part integral at height $H/2$ is $c_d H R^d$, where
+\[
+ c_d=\int_{\R^d}((1-|x|)_+^{1/\theta}-1/2)_+\,dx .
+\]
+If, throughout the interval,
+\begin{equation}\label{driftcond}
+ \frac{Dm H^\theta}{\theta R}>G,\qquad
+ \|u(0)\|_\infty\le H/2,\qquad
+ C(H/2,t)\le c_d H R^d,
+\end{equation}
+then $u\le H$. At an interior positive maximum of the entropy excess, the
+common volume is nonzero and the contact height is strictly below $H$. Take
+$z=|\partial_r q|$ there, so the comparison entropy has second height
+derivative $P(s)/z$ and $Dm h^{\theta-1}z=DmH^\theta/(\theta R)$. The right
+side of \eqref{driftlevel} on the comparison entropy becomes $P(s)(-Dm h^\theta
+z+hG)<0$. The convex secant argument and the divided, time-averaged
+positive-part test of \sect{sec:2} give a contradiction. This needs no
+differentiability of the solution distribution. A maximum at the top time is
+treated by the same backward rectangle.
+
+In particular, a bound on $U$ gives a uniform population bound independent of
+elapsed time. More precisely, if $\sup_{[0,T]}\sum_i\int u_i^m\le K$, $K\ge1$,
+then $C(H/2,t)\le (2/H)^\theta K$. Thus
+$R^d=C_d K H^{-m}$ with $C_d$ large ensures the last inequality
+in \eqref{driftcond}. For
+$B=\max(1,\sup_{[0,T],i}\|u_i\|_\infty)$ the heat formula yields
+\[
+ G\le G_0+C K^{1/d} B^{1-m/d}
+\]
+by splitting at $s=(K/B^m)^{2/d}$ and using the $L^m$ input estimate $C
+K^{1/m}s^{-(1+d/m)/2}$ above it. If $B$ is large take $H=B/2$. The pressure
+slope in \eqref{driftcond} is a constant times $K^{-1/d} H^{\theta+m/d}$, and
+$\theta+m/d-(1-m/d)=2\theta/d>0$. Thus
+\begin{equation}\label{ceiling}
+ B\le C\big(1+B(0)+ K^{1/\theta}
+                   +(K^{1/d}G_0)^{1/(\theta+m/d)}\big) .
+\end{equation}
+Here $G_0=\max_i\|\nabla v_i^0\|_\infty$, and $B(0)$ denotes the initial
+maximum. The same proof allows rescaled variables with $K$ bounded and $G_0$
+bounded. No continuity of the supremum in time was used.
+
+\subsection{Construction, uniqueness and continuation}
+
+We adapt \sect{construction} to the heat formula. On a large ball use the same
+uniformly elliptic clipped diffusivity $A_\delta'(r)=m(T_L(r)+\delta)^\theta$,
+$A_\delta(0)=0$, $T_L(r)=\min(L,r_+)$, and clipped mobility. Use zero total
+flux. Feed the clipped, zero-extended populations into the whole-space heat
+formula. Neumann Galerkin projection gives a finite-dimensional Volterra
+problem. The time kernel for the gradient has integrable norm $Cs^{-1/2}$, so
+local Picard iteration works at each fixed cutoff and dimension. Energy testing
+and the spectral projection bound of \sect{sec:6} give compactness at fixed
+$\delta,L$ and radius. Convolution with the time-integrable gradient kernel
+passes strong space-time $L^2$ convergence to the drifts, by Young's
+inequality. Nonnegativity and mass conservation follow after this limit.
+
+Take a target height $H>2\max_i\|u_i^0\|_\infty$, $L=2H$. Choose $R^d=C\sum_i
+M_i/H$ to cover the lower height boundary by mass. Increase $H$ until the
+pressure slope exceeds $2(G_0+1)$, then take the time small enough that $G\le
+G_0+C L\sqrt t<G_0+1$. The heat field has no prescribed boundary sign, so we
+use relative perimeter on the approximating balls. The relative isoperimetric
+inequality on a ball gives at least $c\,P(s)$ on sets of at most half its
+volume, with $0<c<1$ independent of the ball by scaling. This applies above
+$H/2$ for all sufficiently large balls. In \eqref{driftlevel} replace $P$ by
+$cP$ and use $z=c|\partial_r q|$, increasing $H$ initially to ensure $c
+DmH^\theta/(\theta R)>2(G_0+1)$. For the regularized equation the diffusion
+coefficient is larger at contact, the mobility there is $h$, and the residual
+is
+$cP(s)\{hG-cD A_\delta'(h)|\partial_r q|\}<0$.
+The strict inequality persists in a neighborhood. On levels beyond the
+comparison peak the optimizing volume would be zero. This proves the uniform
+ceiling and removes clipping.
+
+The pressure test, tightness cutoffs and local compactness proof of
+\sect{sec:6} now use the drift bound just obtained. For the whole-space limit,
+strong convergence on bounded cylinders and tightness give strong space-time
+$L^2$ convergence of the zero extensions, hence convergence of the heat drifts.
+The chain rule with derivative $u_i^m$ recovers strong $L^{m+1}$ and $L^1$
+traces as there. Testing with a cutoff on $B_{2R}$ equal to one on
+$B_R$ costs $O(R^{-2})$ for diffusion and $O(R^{-1})$ for drift
+on each bounded time interval, so the limiting masses are constant.
+The construction gives a common lifespan from bounds on the
+masses, population peaks and initial gradient. It also works at a restart with
+bounded gradient and finite $\dot H^1$ norm.
+
+For uniqueness set $\phi_i=N*(u_i-\widetilde u_i)$,
+$Y=\sum\|\nabla\phi_i\|_2^2$, $b_i=v_i-\widetilde v_i$. The common initial
+signal contributes to the transport coefficient. Its gradient and the heat
+source gradient admit bounded approximants with uniform error $C\delta$ and
+Lipschitz norm $C(1+|\log\delta|)$ on each bounded interval. For the source
+omit heat ages below $\delta^2$ and integrate the second derivative bound
+$Cs^{-1}$. For the initial part smooth the Newtonian kernel at $\delta$ as in
+the proof of \eqref{logdrift} before applying heat. Testing the signal
+difference gives
+\[
+ \tfrac12(\sum\tau_i\|b_i\|_2^2)' + \tfrac12\sum\|\nabla b_i\|_2^2\le CY.
+\]
+The density difference estimate leading to \eqref{logdrift} has mixed term
+bounded by $C Y+C\sum\|\nabla b_i\|_2^2$, and the other terms by
+$C(1+|\log\delta|)Y+C\delta\sqrt Y$. Adding a sufficiently large multiple of
+the signal estimate and choosing $\delta$ the square root of the combined
+quantity near zero proves uniqueness by Osgood. One takes a common
+full-measure set for a countable dense family of cutoffs as in
+\sect{restart}. The difference $b$ starts at zero and lies in
+$L^2$ on bounded time intervals by the heat formula, even when
+the separate signals are outside $L^2$. This preserves common radial symmetry.
+The heat formula allows the same gradient approximations after a restart. A
+bounded running population supremum at a finite endpoint would bound the signal
+gradient and permit extension. In \sect{energy} we strengthen this conclusion
+to divergence as a limit for the energy class.
+
+\section{The block energy and continuation}\label{energy}
+
+Work on one isolated block with the hypotheses of \sect{parclass}. Take vectors
+$r_i$ spanning a Euclidean space of dimension $\operatorname{rank}A$ with
+$r_i\cdot r_j=A_{ij}$. Define
+\[
+ \rho[f]=\sum_i r_i f_i,\quad H[f]=N*\rho[f],\qquad
+ w_i v_i=r_i\cdot h+w_i b_i,\qquad
+ \tau h_t=\Delta h+\rho[u].
+\]
+For arbitrary signals use $h^0=0$ and $b_i=e^{t\Delta/\tau}v_i^0$. For
+\emph{compatible} signals take $b_i=0$, $h^0=N*g$ for an integrable bounded
+vector $g$ with $w_i v_i^0=r_i\cdot h^0$. The two conventions merely
+distinguish which energy we follow. In particular $h^0=H[u^0]$ implements
+instantaneous initialization. If $A$ is positive definite, every signal in our
+data class is compatible.
+
+Define
+\begin{equation}\label{gramenergy}
+ \begin{split}
+ E(u,h)&=U(u)+\tfrac12\|\nabla h\|_2^2-\int h\cdot\rho[u]
+        =F(u)+\tfrac12\|\nabla(h-H[u])\|_2^2,\\
+ G_i&=(mD_i/\alpha)\nabla u_i^\alpha
+               -\sqrt{u_i}\,\nabla(r_i\cdot h/w_i),\qquad
+ D_u=\sum_i w_i\int|G_i|^2 .
+ \end{split}
+\end{equation}
+Since $\|\nabla H[u]\|_2^2=2W(u)$, the completion is exact. The population flux
+is $\sqrt{u_i}G_i-u_i\nabla b_i$. The identity is
+\begin{equation}\label{energyid}
+ E'=-D_u-\tau\|h_t\|_2^2+\sum_iw_i\int G_i\cdot\sqrt{u_i}\nabla b_i.
+\end{equation}
+Use the positive-pressure truncation in \sect{dissipate}, with the true flux,
+and the heat equation tested by $h_t$. In the product derivative for $\int
+h\cdot\rho$ the $u_t$ term is a homogeneous $H^{-1},H^1$ pairing and the $h_t$
+term an $L^2$ pairing. Time difference quotients converge by the flux bounds,
+$\dot H^1$ continuity and $L^2$ population continuity. These arguments prove
+absolute continuity including the initial trace.
+
+\subsection{Accounting for the free heat evolution}\label{free}
+
+For $b_i=e^{t\Delta/\tau}N*g_i^0$,
+\begin{equation}\label{freebound}
+ \int_0^\infty\big(\|\nabla b_i\|_\infty^2+
+                         \|\Delta b_i\|_\infty\big)\,dt<\infty .
+\end{equation}
+At small times the initial bounds are $C B_*^{1-1/d}$ for the gradient by
+kernel splitting and $B_*$ for the Laplacian. At large times heat scaling gives
+$C t^{(1-d)/2}$ and $Ct^{-d/2}$ respectively. Splitting at $B_*^{-2/d}$ gives
+\[
+ \int_0^\infty\|\nabla b_i\|_\infty^2\,dt\le C B_*^{2\theta},
+ \qquad \sup_t\|b_i\|_\infty+\int_0^\infty\|\Delta b_i\|_\infty\,dt
+                  \le C B_*^\theta.
+\]
+The potential supremum follows by a Newtonian split at $B_*^{-1/d}$. The first
+power $2\theta$ is too large for a direct Young bound on \eqref{energyid} at
+large initial heights. Include the free signal in the potential energy. Put
+\[
+ D_{u,b}=\sum_i w_i\int |G_i-\sqrt{u_i}\nabla b_i|^2 .
+\]
+Using \eqref{energyid} and the population equation gives
+\[
+ \frac{d}{dt}\left(E-\sum_iw_i\int u_i b_i\right)
+   =-D_{u,b}-\tau\|h_t\|_2^2-\sum_iw_i\int u_i\,\partial_t b_i .
+\]
+The product rule is justified as for \eqref{energyid}. Since $\partial_t
+b_i=\Delta b_i/\tau$, taking $h^0=0$ gives
+\[
+ E(t)+\int_0^t(D_{u,b}+\tau\|h_t\|_2^2)\le C B_*^\theta.
+\]
+For $S<1$, $E\ge(1-S)U$ gives $U\le C B_*^\theta$. The proof of \eqref{ceiling}
+at length $B_*^{-1/d}$ then gives the asserted linear bound. Indeed in these
+mass-preserving units the populations start bounded by one, the initial signal
+gradients are bounded, and the $m$-power integrals stay bounded. Positive
+constant time factors on the left sides of the two equations do not change
+\eqref{driftcond} or the split in heat age leading to \eqref{ceiling}. This
+includes a block with zero interaction.
+
+\subsection{Divergence at a finite maximal time}\label{endpoint}
+
+At a finite maximal endpoint suppose $B(t_j)$ stays bounded on a sequence
+tending to it. Then $E(t_j)\ge(1-S)U(t_j)$ if $S>1$, and $E(t_j)\ge0$
+otherwise. Equation \eqref{energyid} and \eqref{freebound} bound the integrated
+dissipation up to the endpoint. Testing with a translated cutoff of radius $a$
+changes each such mass by at most
+$C a^{-1}|t-t_j|^{1/2}(\int_{[t,t_j]}(D_u+\sum\|\nabla b_i\|_\infty^2))^{1/2}$
+with the interval taken in chronological order. Hence all balls of sufficiently
+small fixed radius have arbitrarily small mass near the endpoint, first
+choosing the radius by the bounded sequence. Cover by cubes of diameter less
+than a quarter of that radius. Pairs at distance less than a quarter radius are
+covered by enlarged balls of bounded overlap. The interpolation in
+\sect{identify} on each ball gives a bound $C\mu^{2/d} U$ for their total
+interaction if every ball has total mass at most $\mu$. All other pairs cost
+$C_a$. Consequently $F\ge U/2-C_a$ there. This bounds $U$ and contradicts
+\eqref{ceiling} and continuation. Thus finite maximal time implies collapse in
+the asserted limit sense.
+
+For later use, the small local mass estimate just proved reads
+\[
+ W(u)\le C\mu^{2/d} U(u)+C a^{2-d},\qquad
+ \mu=\sup_x\sum_i\int_{B_a(x)}u_i.
+\]
+It applies to any bounded density vector of the given masses.
+
+\section{Stability at the critical masses}\label{stability}
+
+The equilibrium scale is undetermined by the energy at criticality.
+To follow that scale in time we need a quantitative estimate on
+the distance to the entire equilibrium family. In this section
+detailed balance and nonnegative entries suffice. We use $Q_i$
+for an equilibrium \emph{density} here and in the remaining sections
+on diffusing signals, reserving $H[f]$ for the vector potential.
+
+\begin{lemma}[Stability on a bounded energy range]\label{stable}
+Fix a connected critical block. Normalize its radial equilibrium
+by $U(Q)=1$, and put $Q_{a,y}=a^{-d}Q((x-y)/a)$. For fixed
+$L<\infty$ and $0<c_1<c_2$, suppose $0\le f_i\le L$,
+$c_1\le U(f)\le c_2$ and the masses are prescribed. For sufficiently
+small $F(f)$ there are $a$ in a fixed compact subinterval of
+$(0,\infty)$ and $y\in\R^d$ with
+\begin{equation}\label{stabilityeq}
+ \sum_i(\|f_i-Q_{a,y,i}\|_2^2+\|f_i-Q_{a,y,i}\|_1^2)
+       +\sum_i\int_{|x-y|>R_*} f_i\le C F(f).
+\end{equation}
+Here $R_*$ is a fixed radius larger than the supports of all
+the centered comparison profiles in this scale interval.
+\end{lemma}
+
+Here each row has its own mass constraint. The quadratic form
+below explains why only the simultaneous motions of the supports
+remain in its kernel.
+
+\subsection{Compactness and optimizers}
+
+For any strictly depleted mass vector $0\le M'\le M$, $M'\ne M$, one has
+$S(M')<1$ by increasing to an intermediate positive vector, relaxation of
+masses and strict monotonicity in \sect{sec:3}. In particular this holds if
+some entries vanish. For a sequence with $F\to0$ take a subsequence on which
+the supremal total mass in balls of each integer radius converges. Let $q$ be
+the limit of these limiting masses as the radius increases. Vanishing $q=0$
+contradicts the local interaction estimate at the end of \sect{energy}, now
+with fixed large radius and then radius tending to infinity. If $0<q<\sum M_i$,
+choose increasing radii $R_n$ slowly enough that both the maxima at $R_n$ and
+$2R_n$ tend to $q$, and nearly maximizing centers for the smaller balls. The
+intervening mass tends to zero. The ceiling bounds its diffusion energy and all
+interactions involving it by $o(1)$, and the two separated pieces interact by
+$o(1)$. Each piece loses a fixed positive mass in at least one coordinate along
+a subsequence. Monotonicity therefore bounds both quotients strictly below one
+uniformly. This contradicts $U\ge c_1$. Thus $q=\sum M_i$. Centering at balls
+of fixed radius with more than half the mass gives tightness, since they must
+meet every larger nearly full ball.
+
+Extract weak limits up to these translations. The interaction converges by
+cutting out the diagonal, at cost $O(L\delta^2)$, and using tightness. Lower
+semicontinuity and $F\ge0$ give equality, convergence of $U$, and strong $L^m$
+convergence. The ceiling and tightness give strong $L^2$ and $L^1$ convergence.
+
+For an optimizer the fixed-mass first variation gives $w_i P_i(f_i)=(\sum_j
+A_{ij}N*f_j-c_i)_+$ for constants $c_i$. Indeed one can exchange bounded tests
+between any two positive bands, then move mass to the zero set one-sidedly.
+Each $c_i>0$, since a fixed positive source gives a lower potential of order
+$|x|^{2-d}$ at infinity, whose $1/\theta$ power is not integrable. The
+potentials tend to zero by the ceiling and tightness, so the optimizer is
+compactly supported. The pressure formula gives Lipschitz pressures and zero
+flux. By \sect{rigid} and \sect{sec:3} it is $Q_{a,y}$.
+
+\subsection{The constrained Hessian}\label{hessian}
+
+Write $R_i$ for the support radii of $Q$ and $b_i^*=m k_i Q_i^{m-2}$ on the
+interiors. On perturbations $\xi_i$ supported in the closed balls, with
+integral zero in each row and finite weighted square integral, the Hessian is
+\[
+ \mathcal H(\xi)=\sum_i\int b_i^* \xi_i^2
+                    -\sum_{ij}A_{ij}\int\xi_i(N*\xi_j).
+\]
+We show it is nonnegative with kernel exactly the $d$ joint translations and
+the joint dilation.
+
+For the radial part put $l_i(r)=\int_{B_r}\xi_i$, zero after $R_i$, and
+$z_i(r)=\sigma r^d Q_i(r)$. The form becomes
+\[
+ \int_0^\infty\left(\sum_i b_i^*(l_i')^2
+                    -\sum_{ij} A_{ij}l_i l_j\right)
+                     \frac{dr}{\sigma r^{d-1}} .
+\]
+Terms involving $b_i^*$ are on the corresponding interiors only.
+Differentiating the equilibrium equations under compression gives
+$-(b_i^* z_i'/(\sigma r^{d-1}))'=\sum_j A_{ij} z_j/(\sigma r^{d-1})$ there.
+Substitution $l_i=z_i p_i$ and integration by parts give
+\[
+ \int_0^\infty\left(\sum_i b_i^* z_i^2(p_i')^2+
+          \tfrac12\sum_{ij}A_{ij}z_i z_j(p_i-p_j)^2\right)
+                      \frac{dr}{\sigma r^{d-1}} .
+\]
+Initially use smooth perturbations away from both ends of each radial interval,
+of zero integral. They are dense by truncation and a fixed interior mass
+correction. The potential form is continuous by the bounded supports and the
+positive lower bound on $b_i^*$. Local lower semicontinuity of the squares
+suffices in the limit. Equality forces one common constant on the overlapping
+positive intervals, by connectivity. The actual dilation is in the kernel by
+differentiating the
+pressure formula and using the mass constraints. The tangents
+are admissible, since $Q_i\asymp(R_i-r)^{1/\theta}$ at the edge
+and $b_i^*|Q_i'|^2=O((R_i-r)^{1/\theta-1})$.
+
+For a spherical harmonic of degree $j\ge1$ normalized in surface $L^2$, the
+radial Green kernel in the measure $r^{d-1}dr$ is
+$K_j(r,s)=r_<^j r_>^{2-d-j}/(2j+d-2)$, by matching the regular and decaying
+powers and their flux jump at $s$. Differentiation in a coordinate gives the
+positive degree-one solution $z_i=-Q_i'>0$ inside, with $b_i^* z_i=\sum_k
+A_{ik} K_1 z_k$. For amplitudes $z_i p_i$, the degree-one form equals
+\[
+ \tfrac12\sum_{ik} A_{ik}\iint K_1(r,s) z_i(r)z_k(s)
+          |p_i(r)-p_k(s)|^2 (rs)^{d-1}\,dr\,ds.
+\]
+Expansion is valid by the equation for $z_i$ and weighted square integrability.
+This leaves precisely translations. For higher degrees $0<K_j<K_1$ on positive
+radii. Replacing amplitudes by absolute values and comparing to degree one
+gives strict positivity for a nonzero perturbation, since equality would force
+a positive common multiple of the degree-one vector in absolute value.
+Orthogonal expansion and continuity of the potential form complete the proof.
+
+\subsection{From the Hessian to the stability estimate}\label{stableproof}
+
+Near the orbit minimize the sum of squared $L^2$ distances over translations
+and scales. Compactness just established and separation of distinct profiles
+place the minimizer in the interior of a common compact scale interval.
+Escaping translations and extreme scales cannot approach a fixed nonzero
+profile in $L^2$. The residual is perpendicular to the tangent space. Translate
+and scale the chosen profile to $Q$ (all factors remain bounded). Set $e=f-Q$.
+Exactly,
+\[
+ F(f)=T(e)-\tfrac12\sum A_{ij}\int e_i(N*e_j),
+\]
+where
+\[
+ T(e)=\sum_i(k_i/\theta)\int(f_i^m-Q_i^m-mQ_i^\theta e_i)
+           +\sum_i\int(c_i-\sum_j A_{ij}N*Q_j)_+ f_i.
+\]
+The constants are those of the normalized optimizer. By the ceiling, $T$
+controls $\|e\|_2^2$, and by the last term it controls the mass outside a fixed
+larger ball. It therefore controls $\|e\|_1^2$ when small. Compactness gives
+$T\to0$.
+
+If $F/T\to0$ for nonzero residuals, take $\xi=e/\sqrt T$ weakly in $L^2$. The
+normalized $L^1$ tails beyond the fixed larger ball are $O(\sqrt T)$ and hence
+negligible in $L^{2d/(d+2)}$ by interpolation. On the ball the Newtonian
+operator is compact in $L^2$ by truncating the kernel at the diagonal with
+$O(\delta^2)$ operator-norm error. Thus the limiting potential form equals 2.
+The weak limit has zero row masses and remains perpendicular to the tangents.
+It vanishes outside the equilibrium supports by the strict exterior cost on
+closed subsets away from the edges. On each compact interior, Taylor expansion
+gives
+$\sum\int b_i^* \xi_{\rm lim,i}^2\le2$ on exhaustion. In detail restrict first
+to $|e_i|\le\delta$, where the second derivative differs uniformly from $b_i^*$
+by $o_\delta(1)$. The omitted sets have vanishing measure, so their
+$L^2$-bounded normalized terms tend weakly to zero. Apply weak lower
+semicontinuity, then let $\delta$ decrease. The nonzero limit would be a
+nontangent null vector, a contradiction. This proves \eqref{stabilityeq} and
+completes \lem{stable}.
+
+\section{Preventing concentration at equality}\label{cross}
+
+Even a trajectory that stays close to the equilibrium family
+could in principle pass through arbitrarily small scales. We
+measure this motion by a localized population moment and a signal
+correction. The correction has to work for very different relative
+speeds of the two equations.
+
+Fix $S=1$ on a connected block. Use the arbitrary-initial-signal convention of
+\sect{energy}. Now $0\le F\le E\le C B_*^\theta$. We show $U\le C B_*^\theta$
+by ruling out crossings of high energy bands relative to this initial size.
+
+Suppose $U$ crosses from $\ell^{2-d}2^{2-d}$ to $\ell^{2-d}$ along a sequence
+with $\delta=\ell^{d-2}B_*^\theta\to0$. The initial $U$ is below the band. Use
+the first hitting time of the upper value and the last preceding hitting time
+of the lower. From time zero to that first hitting time use
+\[
+ t=\ell^2(\ell^{d-2}+\tau)s,\quad f(x,s)=\ell^d u(\ell x,t),\quad
+ h_{\rm new}(x,s)=\ell^{d-2}h(\ell x,t),\quad b_{\rm new}=\ell^{d-2} b(\ell x,t).
+\]
+Suppress the subscript. The density equation has $\epsilon f_s$ on the left and
+the heat equations have $\widehat\tau\partial_s$, with
+\[
+ \epsilon=\ell^{d-2}/(\ell^{d-2}+\tau),\qquad
+ \widehat\tau=\tau/(\ell^{d-2}+\tau),\qquad \epsilon+\widehat\tau=1 .
+\]
+The rescaled $U$ is at most one up to the first hitting time. The initial peaks
+and signal gradients in these units are bounded since $\ell^d
+B_*=\delta^{1/\theta}$. The proof of \eqref{ceiling} thus gives a fixed
+ceiling. On the crossing interval $I$,
+\begin{equation}\label{crossing}
+ \begin{gathered}
+ 2^{2-d}\le U(f)\le1,\qquad 0\le F(f)\le E(f,h)\le C\delta,\\
+ \int_I (D_{f,b}/\epsilon+\widehat\tau\|h_s\|_2^2)\,ds\le C\delta,\qquad
+ \int_I (\|\nabla b\|_\infty^2+\|\Delta b\|_\infty)\,ds\le C\delta .
+ \end{gathered}
+\end{equation}
+Indeed the two terms on the last line acquire factors
+$\ell^{2d-4}/(\ell^{d-2}+\tau)$ and $\ell^{d-2}/(\ell^{d-2}+\tau)$ relative to
+\eqref{freebound}. They therefore cost at most $C\delta^2/(\ell^{d-2}+\tau)$
+and $C\delta/(\ell^{d-2}+\tau)$, respectively. Norms of finitely many rows can
+be summed. Set
+$z=\sqrt{D_f}+\widehat\tau\|h_s\|_2+\|\nabla b\|_\infty$, so $\int_I z^2\le
+C\delta$ by $D_f\le 2D_{f,b}+C\|\nabla b\|_\infty^2$.
+
+\subsection{Choosing the scale and center from both equations}
+
+Let $p=(\lambda,y)$, $a=e^\lambda$, $Q_p=Q_{a,y}$ and $H_p=H[Q_p]$. Fit
+$p=p(s)$ by nearest distance in $\dot H^1$ from $\epsilon H[f]+\widehat\tau h$
+to $H_p$, with scales allowed in $(1/2,4)$. Weighting both signals this way
+avoids dividing the estimates by the smaller of the two time factors. The
+following bounds hold on $I$.
+\begin{equation}\label{fit}
+ \begin{gathered}
+ |p'|\le C z,\qquad
+ \|\nabla(h-H_p)\|_2+\|f-Q_p\|_{1,2}\le C\sqrt\delta,\\
+ \|f-Q_p\|_{1,2}\le C(\sqrt F+z).
+ \end{gathered}
+\end{equation}
+The last bound is needed on intervals of unknown length. Here $\|\cdot\|_{1,2}$
+denotes the sum of the two norms.
+
+Indeed \eqref{stabilityeq} supplies a density fit $p_*$ with scale in
+$[1-o(1),2+o(1)]$ by continuity of $U$ on the bounded profiles. The Newtonian
+bound from $L^{2d/(d+2)}$ to $\dot H^1$ and \eqref{gramenergy} place both $h$
+and $H[f]$ within $C\sqrt\delta$ of $H_{p_*}$. The family $H_p$ is $C^2$ in
+$\dot H^1$ on compact scale intervals. The radial pressures vanish linearly and
+$1/\theta>1$, so the densities are $C^1$ across the edge. A second parameter
+derivative of a density can be taken as a divergence of compactly supported
+$L^2$ functions plus a bounded compact term. This suffices for the asserted
+regularity. Since $\|\nabla H_p\|_2^2=2a^{2-d}$, dilation changes the norm
+even when $A$ is singular. The translation tangents are odd in the
+corresponding coordinates. The dilation tangent is radial and nonzero. Their
+Gram matrix is uniformly positive. Distinct parameters are separated by the
+norm away from the diagonal, using compact scales and weak convergence of
+distant translates. Local strict convexity of the squared distance, uniformly
+near the orbit, gives a unique fit. In particular $|p-p_*|\le C\sqrt\delta$.
+
+Differentiate the normal equations
+$\langle\nabla(\epsilon H[f]+\widehat\tau h-H_p),\nabla\partial_p H_p\rangle=0$.
+The heat term pairs $\widehat\tau h_s$ with $-\Delta\partial_p
+H_p=\partial_p\rho[Q_p]$ in $L^2$. The density term pairs
+$\epsilon\partial_s\rho[f]$ with $\partial_p H_p$, which has uniformly bounded
+gradient by the kernel split. Integration against the actual flux costs
+$C(\sqrt{D_f}+\|\nabla b\|_\infty)$ by the masses. These estimates first apply
+to time differences at fixed parameters. Uniform invertibility in a local chart
+implies absolute continuity of the fit and the first bound in \eqref{fit}.
+
+For the sharper estimate, $\Delta(h-H[f])=\widehat\tau h_s$ gives
+$\|\nabla(h-H[f])\|_{2d/(d-2)}\le C z$ by the homogeneous second derivative
+estimate and Sobolev. In the projection equations at $p_*$, the tangent
+gradients belong uniformly to $L^{2d/(d+2)}$ because the dilation derivative is
+compactly supported by the radial shell formula and translation gradients decay
+as $|x|^{-d}$. Thus the projection residual there is $O(z+\sqrt F)$.
+Invertibility gives $|p-p_*|\le C(z+\sqrt F)$, proving \eqref{fit}. Also
+$\lambda$ at the two ends tends respectively to $\log 2$ and 0.
+
+\subsection{A localized population moment with a lower bound}
+
+Choose a bounded smooth radial function $\Phi$, vanishing at the origin, with
+$X=\nabla\Phi=x$ on $|x|\le R$, zero gradient outside a larger ball, $0\le
+|X|\le R+2$ and $\|\nabla X\|_\infty$ bounded by a dimensional constant. We can
+require $\operatorname{div}X\ge-\kappa$ for any fixed $\kappa>0$ by tapering
+the radial magnitude sufficiently slowly after rounding the corner. Take $R$
+large enough to contain all fitted supports with wide margin. Center at $y$,
+writing $X_y=X(x-y)$ and $J_y(f)=\sum w_i\int\Phi(x-y)f_i$. At fixed center the
+instantaneous part of $\epsilon J_y'$ is
+\[
+ \mathcal V_X(f)=\sum k_i\int\operatorname{div}X_y f_i^m+
+                         \int X_y\cdot(\nabla H[f])^T\rho[f].
+\]
+We claim $\mathcal V_X(f)\ge c F(f)$ for suitable fixed $R,\kappa$ throughout
+the band.
+
+To see this, split $f$ into inside $f^c$ and outside the radius $R$, and write
+$q$ for the total outside mass. In the paired force the inside-inside term is
+exactly $-(d-2)W(f^c)$. Every other term costs at most $o_R(1)q+o_\delta(1)q$.
+Indeed the kernel is bounded by $C|x-x'|^{2-d}$ uniformly in the taper, the
+bulk at radius below $R/2$ is separated, and the remaining mass tends to zero
+with a fixed density ceiling by \eqref{stabilityeq} and proximity of the
+centers. Its Newtonian supremum tends to zero by splitting at a small distance.
+Furthermore
+\[
+ F(f^c)\ge c_0 q,\qquad F(f)\le F(f^c)+C_L q .
+\]
+For the first assertion replace the missing mass in each row by a fixed smooth
+probability bump in a common ball, at a fixed offset from $y$ well outside all
+equilibrium supports but inside $R/2$. Every potential $\sum A_{ij}N*f^c_j$ on
+that ball is bounded below by a common positive number by the core masses. The
+diffusion increment is $o(1)q$ by \eqref{stabilityeq}, boundedness of the bump,
+$q=o(1)$ and $(x+y)^m-x^m\le C(x^\theta y+y^m)$. The competitor of the
+prescribed masses has nonnegative energy. This fixes $c_0$ independently of
+larger choices of $R$. The second assertion follows by the ceiling and
+nonnegative interaction. Thus
+$\mathcal V_X\ge(d-2)F(f^c)-(\kappa C_L+o_R(1)+o_\delta(1))q$.
+First fix the bump and $c_0$, then enlarge $R$, choose $\kappa$ small and
+finally take $\delta$ small. The claim follows.
+
+\subsection{The signal term and the change of scale}
+
+For a vector source define
+\[
+ Z_X[f]=-N*\operatorname{div}(X_y\rho[f]),\qquad
+ Z_p=\partial_\lambda H_p=Z_X[Q_p].
+\]
+The divergence acts on the spatial index. Since $h-H[f]=-\widehat\tau N*h_s$ at
+the gradient level by Fourier truncation, the lag term in the moment is
+$-\widehat\tau\langle h_s,Z_X[f]\rangle$. Here $\|Z_X[f]-Z_p\|_2\le
+C\|f-Q_p\|_{1,2}$ by fractional integration of order one. The homogeneous heat
+term is bounded in absolute value by
+$C\|\nabla b\|_\infty(\sqrt F+z)+C\|\Delta b\|_\infty$.
+For the profile contribution use that each $X_y Q_{p,i}$ is the gradient of a
+bounded compactly supported radial primitive with uniformly bounded $L^1$ norm.
+The moving-center term is bounded by $C\epsilon |y'|(\sqrt F+z)$ by oddness.
+Combining these estimates and absorbing mixed products against the positive $F$
+gives
+\begin{equation}\label{correctedmoment}
+ \epsilon \frac{d}{ds}J_y(f)+\widehat\tau\langle h_s,Z_p\rangle
+ \ge c'F-C(z^2+\|\nabla b\|_\infty^2+\|\Delta b\|_\infty).
+\end{equation}
+
+A constant part of the signal cannot be controlled locally by $z$ alone. This
+is the reason for the factor $a^{-2}$ in the following correction. Put
+$J_*(\lambda)=J_y(Q_p)$, and define an increasing function $L_\epsilon$ by
+\[
+ L_\epsilon'(\lambda)=a^{-2}\{\epsilon J_*'(\lambda)+\widehat\tau\|Z_p\|_2^2\}.
+\]
+Its derivative is bounded below independently of $\epsilon$, since
+$\epsilon+\widehat\tau=1$, $J_*$ is a positive multiple of $a^2$ and
+$\|Z_p\|_2$ is bounded away from zero. Set
+\[
+ \mathcal J=L_\epsilon(\lambda)
+      +\epsilon a^{-2}(J_y(f)-J_*(\lambda))
+      +\widehat\tau\langle h-H_p,a^{-2}Z_p\rangle .
+\]
+The translation tangents of $H_p$ are perpendicular to $Z_p$ by parity. Also
+$Z_p=a^{2-d}Z_{0,0}((x-y)/a)$ has compact support, so every parameter
+derivative of $a^{-2}Z_p$ has integral zero. Therefore
+\[
+ |\langle h-H_p,\partial_p(a^{-2}Z_p)\rangle|
+       \le C(\sqrt F+z).
+\]
+Indeed on a fixed ball around $y$ the gradient of $h-H[f]$ has $L^2$ norm
+$O(z)$, and the gradient of $H[f]-H_p$ costs $C(\sqrt F+z)$ by \eqref{fit}.
+Subtract the ball average and use Poincar\'e. The scalar difference
+$|J_y(f)-J_*|$ has the same bound. Differentiating $\mathcal J$, the two
+profile derivatives cancel exactly against $L_\epsilon'$. The remaining errors
+beyond $a^{-2}$ times the left side of \eqref{correctedmoment} cost $Cz(\sqrt
+F+z)$. Using Young's inequality once more gives
+\[
+ \mathcal J'\ge-C(z^2+\|\nabla b\|_\infty^2+\|\Delta b\|_\infty).
+\]
+Its total possible decrease is $O(\delta)$ by \eqref{crossing}. Yet the two
+correction terms at either endpoint are $O(\sqrt\delta)$ by \eqref{fit},
+Sobolev and compact support of $Z_p$, whereas the first term drops by a fixed
+positive amount. This contradiction proves $U\le C B_*^\theta$, hence the
+linear peak bound by \eqref{ceiling} at length $B_*^{-1/d}$ as in \sect{free}.
+Neither the crossing duration nor an initial spatial moment enters.
+
+\section{Radial fields and the signed virial}\label{radial}
+
+We prove the supercritical part of Theorem~\ref{thm:D} for a
+single block. Throughout this section the populations and compatible
+signals are radial about zero, so we can take $b=0$.
+We use $r$ for radius and $r_i$ for the Gram vectors. At any
+length $l$ put $f(x)=l^du(lx,t)$ and
+$h_{\rm new}(x)=l^{d-2}h(lx,t)$. Suppressing the subscript, write
+\[
+ \begin{aligned}
+ e&=\Delta h+\rho[f],\qquad z=\|e\|_2,\qquad
+ \mathcal D_X=\sum_i w_i\int|G_i+X\sqrt{f_i}|^2,\\
+ G_i&=(mD_i/\alpha)\nabla f_i^\alpha-\sqrt{f_i}\nabla(r_i\cdot h/w_i).
+ \end{aligned}
+\]
+Write $\mathcal D_0=D_f$ for the unconfined quantity.
+The vector $e$ measures the discrepancy from an instantaneous
+potential at this one time. From radial integration through zero,
+\begin{equation}\label{radiallag}
+ (h-H[f])'(r)=\frac{\int_{B_r} e}{\sigma r^{d-1}},
+ \qquad |(h-H[f])'(r)|\le C r^{1-d/2} z.
+\end{equation}
+A nonzero flux constant would create a point source.
+
+\subsection{Bounds from the entire radial history}
+
+At each length the heat formula is an integral of $e^{s\Delta}$ on radial
+inputs with uniformly bounded total variation, over $0<s<\infty$. For ages
+preceding the initial time use $N*g=\int_0^\infty e^{s\Delta}g\,ds$. Scaling
+preserves the source mass norms. Thus, for every fixed $p<\infty$, $p\ge1$,
+\begin{equation}\label{hist}
+ |h(r)|\le C r^{2-d},\qquad
+ \|\nabla h\|_{L^p(R<r<2R)}\le C_p R^{1-d+d/p},\qquad
+ \int_{r>R}|\nabla h|^2\le C R^{2-d}.
+\end{equation}
+For details reduce to $R=1$. For $0<s<1$ and source radius $b\in[1/2,4]$, the
+spherical probability average of the heat kernel at $1\le r\le2$ is at most
+$C s^{-1/2}\exp(-(r-b)^2/(C s))$.
+Indeed $|re_1-b\omega|^2=(r-b)^2+2rb(1-\omega_1)$ and the angular integral
+gains $s^{(d-1)/2}$. Each spatial derivative costs $Cs^{-1/2}$ with a larger
+Gaussian variance. Other source radii give exponential smallness. Integrating
+against the radial mass measure gives the supremum bound for the kernel and the
+$L^p$ gradient bound $Cs^{-1+1/(2p)}$ on this annulus. Large ages use the
+full-space suprema. Sum the squared $p=2$ estimates geometrically. The
+Newtonian field $H[f]$ satisfies the same estimates.
+
+\subsection{A radial cutoff calculation}
+
+Use $X_R=x\psi(r/R)$, $0\le\psi\le1$ smooth nonincreasing, one through 2 and
+zero from 3 onward. Let $\Phi_R$ be its radial primitive vanishing at zero.
+Define
+\[
+ T_R[f]=N*\operatorname{div}(X_R\rho[f])
+       =\sum_i r_i\int_r^\infty s\psi(s/R) f_i(s)\,ds,\qquad
+ T[f]=(d-2)H[f]+x\cdot\nabla H[f].
+\]
+The formula for $T_R$ follows by integrating the radial Poisson equation.
+Setting $\psi=1$ gives $T$ by the shell formula. These have the opposite sign
+to $Z_X$ of \sect{cross}. The frozen population moment rate is
+\begin{equation}\label{virialheat}
+ V_R=-\sum_i w_i\int X_R\cdot\sqrt{f_i}G_i
+     =(d-2)F(f)-L_R+\langle e,T_R[f]\rangle,
+\end{equation}
+where $L_R$ is the instantaneous defect in \sect{pairvir},
+\eqref{paired}--\eqref{defectbounds}. Direct radial integration gives
+\begin{equation}\label{defectheat}
+ -C R^{2-d}\le L_R\le C\sum_i\int_{r>2R} f_i^m .
+\end{equation}
+The diffusion error has nonnegative coefficient
+$d-\operatorname{div}X_R$. The absolute value of the missing
+attraction is bounded by $C\sum_i\int_{r>2R}r^{2-d}f_i$
+by Newton's formula. These estimates hold for every $R>0$.
+In dimensions three and four, multiplying \eqref{radiallag} by
+$r$ and integrating against mass through $3R$ bounds the lag term
+in \eqref{virialheat} by $CR^{2-d/2}z$. In all dimensions,
+\begin{equation}\label{h1error}
+ \|\nabla(h-H[f])\|_2^2\le C(R^2 z^2+R^{2-d})
+\end{equation}
+by \eqref{radiallag} inside and \eqref{hist} outside.
+
+If $E=-Y<0$ in physical variables then $F\le E$ by
+\eqref{gramenergy}. Using $|V_R|\le C R\sqrt{\mathcal D_0}$ by
+Cauchy--Schwarz in \eqref{virialheat}--\eqref{defectheat} gives
+\begin{equation}\label{negative}
+ (d-2)Y\le C R^{2-d}+C R\sqrt{\mathcal D_0}+\langle e,T_R[u]\rangle.
+\end{equation}
+In $d=3,4$ choose $R=C_*Y^{-1/(d-2)}$ with large $C_*$. Then
+\[
+ Y'=\mathcal D_0+z^2/\tau\ \ge\
+        c\,Y^2/(R^2+R^{4-d}).
+\]
+Its reciprocal is integrable from any $Y_0>0$ to infinity. This proves finite
+lifespan after a negative-energy time in these dimensions. For the scalar
+problem with degradation compare
+\cite[Theorem~1.1 and Remark~1.3]{LM}.
+
+\section{A radial dissipation gap and collapse in dimensions three and four}\label{low}
+
+Suppose that a common-center radial solution with compatible
+radial signals on an isolated supercritical block is global. In
+dimensions three and four its energy stays nonnegative by \sect{radial}.
+First we prove a gap estimate valid in all dimensions $d\ge3$,
+accounting for the failure of the signal to be Newtonian at a
+given time.
+
+\subsection{The radial gap}\label{gapheat}
+
+\begin{lemma}[Radial gap]\label{radgaplemma}
+Take bounded nonnegative radial densities of the prescribed masses
+on this block, with $f_i^m,f_i^\alpha\in H^1$, and a radial
+$h\in\dot H^1$ with $e=\Delta h+\rho[f]\in L^2$.
+Write $\mu(R)=\sum_i\int_{r>R} f_i$. There are
+$c,\delta>0$ and $R_0$ such that
+\begin{equation}\label{radialgap}
+ R\ge R_0,\quad\mu(R)\le\delta\quad\Longrightarrow\quad
+              \mathcal D_{X_R}+z^2\ge c .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Here only \eqref{radiallag} and the prescribed masses are needed. Put
+$p=\sqrt{\mathcal D_{X_R}}$. In radial components the exact flux equation at a
+snapshot is
+\begin{equation}\label{radflux}
+ D_i(f_i^m)'= f_i\big((r_i\cdot h/w_i)'-|X_R|\big)
+                              +\sqrt{f_i}\,(G_i+X_R\sqrt{f_i})_r.
+\end{equation}
+The subscript on the last parenthesis denotes the radial component. Integrate
+from a point of $[R,2R]$ where $f_i\le C R^{-d}$, dropping the inward field and
+trap. Using the mass and Cauchy--Schwarz in the radial measure gives for
+$R\ge1$
+\[
+ \sup_{r\ge2R} f_i^m \le C\big(R^{-dm}+R^{1-d}(R^{1-d/2} z+p)\big).
+\]
+Consequently, with $\gamma=(d-1)\theta/m>0$,
+\begin{equation}\label{radialtail}
+ \sum_i\int_{r>2R}f_i^m\le C R^{-\gamma}(1+z+p)^{\theta/m}.
+\end{equation}
+This estimate and the following proof of the gap apply in all dimensions
+$d\ge3$. The same estimate starting from $[1,2]$ bounds the integral beyond 2
+independently of the trap radius when $p+z\le1$.
+
+If \eqref{radialgap} fails take $R_n\to\infty$, $\mu_n(R_n)\to0$ and
+$p_n+z_n\to0$. Test \eqref{radflux} with the radial unit vector cut off to zero
+through 2 and equal to the radial unit vector beyond 3. An additional cutoff at
+infinity can be removed by \eqref{radialtail} and mass. This gives
+$\sum_i\int_{r>3}|X_{R_n}| f_i\le C$ by the bounded divergence of the test, the
+inward sign of $V_i[f]'$, \eqref{radiallag} and Cauchy--Schwarz. Hence the
+sequence is tight.
+
+At any radii $b_n$ bounded above, rescale the densities by $b_n^d$, the signal
+by $b_n^{d-2}$ and pass to a vague limit. On a fixed compact annulus the new
+error norms are $b_n^{d-1}p_n$ and $b_n^{d/2} z_n$. The rescaled trap there is
+$b_n^d x$ eventually. Equation \eqref{radflux} first bounds $f_i^m$ uniformly
+there by integrating from a bounded value on a slightly larger annulus. It then
+bounds its derivative in $L^2$, so the densities are locally uniformly compact
+there. Hence at $b_n\to b$ the radial limiting measures solve, away from zero,
+\[
+ D_i(f_i^m)'=-f_i\left(\sum_j\chi_{ij}\frac{M_j(r)}{\sigma r^{d-1}}+b^d r\right),
+\]
+with $M_j(r)$ the limiting enclosed masses, including any atoms. The
+convergence of enclosed masses follows on every positive radius from absence of
+singular mass on annuli.
+
+Fix $\eta>0$ so small that
+\[
+ \eta<\min_i M_i,\qquad (1-\eta/\min_i M_i)^{2/d}S(M)>1.
+\]
+Consider a limit retaining mass at least $M_\circ-\eta$.
+All species are then
+present and the retained quotient exceeds one by mass monotonicity and
+homogeneity. As in \sect{sec:8}, a neighboring central atom forces any nonzero
+diffuse density to dominate $cr^{-d}$ near zero by integrating its pressure.
+Propagating through the block gives purely atomic measures if any atom occurs.
+In the diffuse case the radial supporting-plane lemma in \sect{identify} gives
+quotient at most one, impossible. Thus every such limit is entirely at zero.
+
+For completeness the possible loss across many annuli can be excluded directly.
+Choose $M_\circ-\eta<q_1<q_2<M_\circ$ and radii $b_n<c_n$ enclosing these
+masses in origin-centered balls. Tightness bounds the radii. At \emph{every}
+sequence of scales in $[b_n,c_n]$ the limiting mass is at least $q_1$ by the
+closed unit ball. Thus the rescaled densities vanish uniformly on each fixed
+compact annulus, uniformly over these scales by subsequence extraction. Also
+$b_n/c_n\to0$ and $c_n\to0$, the latter by tightness and the fixed $q_2$ if the
+scale were bounded below. In particular
+\[
+ \sup_{b_n\le r\le2c_n} r^d f_i(r)\to0,\qquad
+ \int_{b_n<r<2c_n}r^{d-2} f_i^m=o(1)
+\]
+by $d\theta=d-2$ and mass. Pair \eqref{radflux} with an outward radial field of
+magnitude $r^{d-1}$ cut off smoothly between $b_n,2b_n$ and $c_n,2c_n$, equal
+to that magnitude in between. Diffusion costs $o(1)$ by the last estimate, the
+errors cost $O(c_n^{d/2}z_n+c_n^{d-1}p_n)$, and the trap helps. Every row feels
+a fixed positive enclosed input beyond $b_n$ since $M_j-(M_\circ-q_1)>0$. The
+attractive term therefore dominates a positive constant times $q_2-q_1-o(1)$.
+This proves \eqref{radialgap}.
+
+\end{proof}
+
+\subsection{Expansion and the tail}\label{expansion}
+
+Take $l=(1+dt)^{1/d}$ and $s=\log l$, so $dt/ds=l^d$. Rescale as in
+\sect{radial}. Put $J_R=\sum w_i\int\Phi_R f_i$, $\mathcal E_R=E(f,h)+J_R$.
+Then
+\[
+ E(f,h)'=(d-2)E(f,h)-\mathcal D_0-l^{d-2}z^2/\tau,\qquad
+ J_R'=V_R-\sum_i w_i\int x\cdot X_R f_i .
+\]
+Expanding $\mathcal D_{X_R}$ and using $|X_R|^2\le x\cdot X_R$,
+\eqref{virialheat} gives
+\[
+ \mathcal E_R'\le -p^2-l^{d-2}z^2/\tau
+      +\tfrac{d-2}{2}\|\nabla(h-H[f])\|_2^2+L_R-\langle e,T_R[f]\rangle .
+\]
+Use \eqref{h1error} with a \emph{fixed} radius $A$ large enough that its
+constant tail costs less than $c/16$ for the gap constant in \eqref{radialgap}.
+Start at a fixed $s_0$ so that the $A^2 z^2$ term is absorbed and the
+coefficient remaining on $z^2$ is at least 2 after reserving a fixed fraction
+of $l^{d-2}z^2/\tau$ for Young's inequality. The lag costs $C R^{2-d/2}z$,
+hence a remainder $C R^{4-d}e^{-(d-2)s}$. By \eqref{radialtail} the positive
+part of $L_R$ costs at most $(p^2+z^2)/4+c/16$ for all sufficiently large $R$.
+While $\mu(R)\le\delta$ this gives
+\begin{equation}\label{lowdrop}
+ \mathcal E_R'\le-c/4+C R^{4-d}e^{-(d-2)s}.
+\end{equation}
+Now $\mathcal E_R\ge J_R\ge(\min w_i) R^2\mu(R)/2$, and $\mathcal
+E_R(s_0)=o(R^2)$ by dominated convergence. The entire integrated positive error
+is $O(R^{4-d})=o(R^2)$. Fix one sufficiently large $R$. Continuity improves the
+tail assumption to $\mu(R)<\delta/2$ for the whole future. Integrating
+\eqref{lowdrop} eventually contradicts nonnegativity. This proves
+Theorem~\ref{thm:D}(ii) for $d=3,4$.
+
+\section{Compactness of radial signals in higher dimensions}\label{compact}
+
+Let $d>4$. The factor $r^{2-d/2}$ in \eqref{radiallag} after multiplication by
+$r$ is now singular. In fact an instantaneous estimate using the energy size
+alone would miss a much smaller core with nearly critical masses. We follow the
+$L^2$ size of the heat signal as well. Write
+\[
+ B_h=\|h\|_2,\qquad b_0=(d-4)/2,\qquad \beta=b_0/(d-2)<1/2 .
+\]
+Here $B_h$ is finite by \eqref{hist} and local regularity, also at zero. The
+estimates below concern the radial internal signal $h$. The population flux can
+also contain an external drift when explicitly indicated.
+
+\subsection{The signal and its Newtonian approximation}\label{l2scales}
+
+Write $H=H[f]$. By the shell formula,
+$T=\sum_i r_i\int_r^\infty s f_i(s)\,ds$.
+For nonnegative radial densities each scalar integral is at most $(d-2)N*f_i$.
+Because the dot products $r_i\cdot r_j$ are nonnegative, decreasing scalar
+coefficients decreases the norm, even if the coordinates of $r_i$ are signed.
+In particular $|T_R|\le |T|\le(d-2)|H|$. On any such scaled snapshot,
+\begin{equation}\label{l2defect}
+ \|H-h\|_2\le C(L^2z+L^{-b_0})\qquad(L>0).
+\end{equation}
+Outside $L$ this is \eqref{hist}. Inside, integrate \eqref{radiallag} back from
+$L$ where the difference is $O(L^{2-d})$. The remaining bound $C z r^{2-d/2}$
+has $L^2(B_L)$ norm at most $C z L^2$. The same shell estimates give
+$\|T-T_R\|_2\le C R^{-b_0}$, since the omitted input contributes at most $C
+R^{2-d}$ inside $2R$.
+
+\subsection{Compactness on intervals with a fixed spatial scale}\label{fixed}
+
+A concentrating solution may leave some species at large distances.
+Even the species that remain can split into groups with different
+dilation rates. The next lemma describes the limiting signal without
+requiring that all the original masses remain visible. We will use it
+on a band of negative energies, on an interval in expanding time, and
+on a block with a weak external drift.
+
+Use one spatial length $\ell_n$ throughout each interval, with
+$\epsilon_n=\ell_n^{d-2}\to0$. Let $q\in[0,Q_n]$ parametrize the
+interval, where $Q_n\to Q_\infty\in(0,\infty)$. Write $\sigma_n(q)$
+for increasing $C^1$ heat time, measured in units of $\ell_n^2$,
+and suppose $\inf_q \sigma_n'(q)\to\infty$. In the following
+statement the subscript $n$ on the fields is sometimes suppressed.
+Write
+\[
+ \widetilde G_i=G_i-\sqrt{f_i}\nabla b_i,\qquad
+ \mathcal D_{0,b}=\sum_i w_i\int|\widetilde G_i|^2 .
+\]
+The internal $G_i$ in \eqref{radflux} excludes the possible input
+$b_i$. The internal heat equation has the fixed time constant
+$\tau>0$.
+
+\begin{lemma}[Radial compactness and independent dilations]\label{path}
+Fix a connected interacting block as in \sect{parclass} and $d>4$.
+Consider radial solutions in the stated bounded class, in the units
+above, with fixed population masses, uniform bounds on the mass
+norms of their radial heat histories as in \eqref{hist}, and
+\[
+ \epsilon_n\partial_{\sigma_n}f_i
+       =\operatorname{div}(\sqrt{f_i}\widetilde G_i),\qquad
+ e=\tau\partial_{\sigma_n}h=\Delta h+\rho[f].
+\]
+Suppose
+\begin{equation}\label{compacthyp}
+ \begin{aligned}
+ &\sup_q\|h_n(q)\|_2+\|\partial_q h_n\|_{L^2_qL^2_x}\le C,\qquad
+   \int_0^{Q_n}(\mathcal D_0+z^2)\,dq\longrightarrow0,\\
+ &\frac1{\epsilon_n}\int_{\sigma_n(0)}^{\sigma_n(Q_n)}
+                  (\mathcal D_0+\mathcal D_{0,b})\,d\sigma_n
+                        \longrightarrow0 .
+ \end{aligned}
+\end{equation}
+No positive lower bound on $\|h_n\|_2$ is assumed. After extraction and constant
+extension at the right endpoints, $h_n\to h_*$ uniformly in $L^2_x$,
+with weak convergence of the $q$ derivatives in $L^2_qL^2_x$.
+At almost every interior time, called a regular slice, $h_*=H[f^*]$
+for radial stationary densities of masses at most $M_i$, with absent
+rows allowed. Each connected group of positive rows is critical
+at its retained masses. Moreover
+\[
+ T[f_n]\longrightarrow T_*=(d-2)h_*+x\cdot\nabla h_*
+\]
+strongly in $L^2_x$ at regular slices and in $L^2_qL^2_x$ on the
+interval, using zero extension of $T[f_n]$ past $Q_n$ if necessary.
+The function $\|T_*\|_2^2$ has an absolutely continuous representative
+$L$ satisfying
+\begin{equation}\label{speed}
+ \begin{aligned}
+ b_0^2\|h_*\|_2^2&\le L\le(d-2)^2\|h_*\|_2^2,\\
+ L'&=2b_0\langle T_*,\partial_q h_*\rangle\quad\text{a.e.}
+ \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Extend the signals constantly to a common interval beyond all the
+right endpoints. The first bound in \eqref{compacthyp} gives a
+uniform $1/2$-H\"older modulus in $L^2_x$. By taking a subsequence
+with summable integrals of the residuals in $q$, we have
+$\mathcal D_0+z^2\to0$ on a common full-measure set in
+$(0,Q_\infty)$. We intersect it with the sets where the spatial
+equations and estimates hold for each member. Any fixed interior
+time is eventually in all the intervals. We call the times in this full-measure
+set regular slices.
+
+\paragraph{Compactness through the origin.}
+
+We give the details since convergence on annuli would allow loss of a whole
+unit of signal norm at zero. On any regular slice with $\mathcal D_0+z^2\le1$,
+\eqref{l2defect} with $L=1$ and the bound on $\|h\|_2$ give
+$\|H[f]\|_2\le C$. Moreover $A_{ii}=|r_i|^2>0$ in every row, since
+$A_{ij}^2\le A_{ii}A_{jj}$ and every row has an internal edge. Nonnegative dot
+products imply $\|N*f_i\|_2\le C$ for each $i$. For $0<r\le1$, writing
+$M_i(r)=\int_{B_r} f_i$, the contribution of the inner ball to its potential on
+$r<|x|<2r$ gives
+\[
+ M_i(r)\le C r^{b_0}.
+\]
+Hence \eqref{radiallag} gives $|h'(r)|\le C r^{1-d+b_0}$ there. Integrate
+\eqref{radflux} without trap from a bounded density value in $[1,2]$ back to
+$r$. The field term on a dyadic shell of radius $s\le1$ costs at most $C
+s^{2-2d+2b_0}$ using its mass. The flux error there costs at most $C
+s^{1-d+b_0/2}$ by Cauchy--Schwarz. The former exponent is smaller. Summing
+gives
+\begin{equation}\label{nearzero}
+ f_i(r)^m\le C r^{-dm+2b_0},\qquad M_i(r)\le C r^{2b_0/m}.
+\end{equation}
+Since $2b_0/m>b_0$, the shell formula improves the potential bound at zero to
+$C(1+r^{2-d+2b_0/m})$, uniformly square integrable there. The power $2b_0/m$ is
+strictly below $d-2$.
+
+In particular for $\xi=2b_0/m$ one has
+$\int_{B_r}|H[f]|^2\le C(r^d+r^{2(\xi-b_0)})$ for $r\le1$.
+The initial mass exponent $b_0$ alone would be borderline.
+
+As in \sect{gapheat}, boundedness and $H^1$ compactness of $f_i^m$ on annuli
+give locally uniform subsequences. There is no mass atom at zero by
+\eqref{nearzero}. The potentials converge strongly in $L^2$ by
+\eqref{nearzero}, the far bound \eqref{hist}, and the shell formula on compact
+annuli, where sources beyond a large ball have uniformly small effect. The same
+holds for $T[f]$. Equation \eqref{l2defect}, first at fixed large $L$, gives
+$h-H[f]\to0$ in $L^2$. At each regular slice every subsequential limit
+therefore consists of densities $f_i^*$ of masses at most $M_i$, a signal
+$h_*=H[f^*]$, and $T_*=(d-2)h_*+x\cdot\nabla h_*$. Passing in \eqref{radflux}
+gives
+\begin{equation}\label{stationlimit}
+ D_i((f_i^*)^m)'=f_i^*(r_i\cdot h_*/w_i)' .
+\end{equation}
+Any nonzero row is nonincreasing from zero, and its own positive diagonal gives
+strictly inward field. Its pressure is bounded at zero. Indeed from $M_i(r)\le
+C r^\xi$ for all rows one integrates \eqref{stationlimit} on positive interiors
+to get $P_i(f_i^*)\le C(1+r^{2-d+\xi})$ if $\xi<d-2$, improving the mass power
+to $\xi/\theta$. At equality a logarithm allows any exponent below $d$ on the
+next step. Finitely many steps from \eqref{nearzero} give boundedness. An
+infinite support would give $P_i(f_i^*)\gtrsim r^{2-d}$ at infinity by its own
+mass, impossible. Each connected group of positive limiting masses is therefore
+a critical profile of \sect{sec:3} for its restricted matrix.
+
+If the limiting signal is zero, all limiting densities are zero
+by the positive diagonal and nonnegative dot products.
+
+Extract on a countable dense subset of regular slices. Equicontinuity gives
+strong $L^2$ convergence of the signals uniformly up to the endpoints, to an
+$H^1_q(L^2_x)$ curve $h_*(q)$, and weak convergence of the time derivatives in
+the interior. Thus at every regular slice $H[f_n]$ and $T[f_n]$ converge, even
+if the individual densities have only been selected on subsequences. Indeed
+their possible limits are determined by $h_*$ and its distributional dilation
+derivative. This reasoning does not invert the Gram matrix.
+
+\paragraph{Mass retained on compact sets.}
+
+We first strengthen the convergence of the radial derivatives of the signals on
+compact annuli for $q$ in any closed interior interval. The estimate is needed
+also between regular slices. In heat time $\sigma_n$, \eqref{hist} bounds $h'$
+locally in any finite $L^p$ uniformly in time. On a slightly enlarged annulus
+integrate \eqref{radflux} without trap from a bounded density value. With $L_i$
+the supremum of $f_i$ on that same annulus, the field integral costs $C
+L_i^{1/p}$ by interpolation with the mass. The flux term costs $C\sqrt{\mathcal
+D_0}$. Hence
+\[
+ L_i\le C(1+\mathcal D_0^{1/(2m)}).
+\]
+This gives a uniform $L^{2m}_{\sigma_n} L^\infty_x$ bound on
+each preceding unit interval there, since \eqref{compacthyp} gives
+$\int\mathcal D_0\,d\sigma_n=o(\epsilon_n)$. For compact interior
+$q$-intervals those preceding intervals lie in the domain for all
+large $n$, by the lower bound on $\sigma_n'$.
+
+In the heat formula separate the last unit of $\sigma_n$ and cut the source
+into near and separated parts on a still smaller annulus. Older inputs and
+separated inputs have uniformly bounded second spatial derivatives by the
+Gaussian estimates with the mass bound. The near part has uniformly H\"older
+continuous gradient of every exponent $0<\gamma<1-1/m$: the heat gradient
+difference bound is $C |x-y|^\gamma a^{-(1+\gamma)/2}$ in spatial operator norm
+on $L^\infty$ at heat age $a$, integrable against the $L^{2m}$ time bound by
+H\"older. The estimate follows by interpolation of the first and second
+Gaussian derivative norms. Thus uniform $L^2$ convergence of the signals
+improves to uniform convergence of their gradients on compact annuli on these
+time intervals, by spatial compactness and interpolation. The limiting gradient
+is continuous in $q$ there.
+
+Write $v_{*,i}=r_i\cdot h_*/w_i$. At regular slices $-r^{d-1}v_{*,i}'$ is
+nonnegative and nondecreasing in radius. Continuity extends this to every
+interior time. Say row $i$ feels a nonzero signal where this function is
+positive somewhere. This is an open set of times. Near each such time fix $a>0$
+and $c>0$ so that on $r\ge a$ the limiting inward field is at least $2c
+r^{1-d}$. On every fixed finite subannulus the approximating field is then at
+least $c r^{1-d}$ inwards for all large $n$, uniformly on a closed time
+neighborhood.
+
+Here is the estimate preventing exchange with infinity. Choose finitely many
+disjoint shells $[R,2R]$ above $a$ so that at every time some shell has mass so
+small that at a point $r_0$ of that shell
+\[
+ f_i(r_0)^\theta\le \eta R^{2-d}.
+\]
+This uses only the row mass, the volume and $d\theta=d-2$. The constant $\eta$
+can be as small as desired by using enough shells. Fix a large outer annulus
+$[L,2L]$ beyond four times the largest $R$. On $[a,2L]$ use the preceding lower
+bound on the field. Setting $y=f_i^m$, \eqref{radflux} and Young's inequality
+give
+\[
+ y'\le -c' r^{1-d} y^{1/m}+ C_L |G_i|^2 .
+\]
+The comparison solution $y_0$ with the error removed satisfies
+\[
+ y_0(r)^{1-1/m}=\left[y(r_0)^{1-1/m}
+ -(1-1/m)c'\int_{r_0}^r s^{1-d}\,ds\right]_+ .
+\]
+Since $r_0\le2R$, this vanishes by $4R$ if $\eta$ is sufficiently small. The
+positive difference from that solution never exceeds
+$C_L\int_{r_0}^{2L}|G_i|^2\,dr$ by monotonicity of the absorption. Thus
+$y(L)\le C_{a,L}\mathcal D_0$. Integrate the inequality again from $L$ to $2L$
+to obtain
+\begin{equation}\label{noexchange}
+ \int_{L<|x|<2L} f_i\le C_{a,L}\mathcal D_0.
+\end{equation}
+
+All constants are fixed before the limit in $n$. Let $\varphi_L$
+be smooth, one through $L$ and zero from $2L$ onwards, with
+$|\nabla\varphi_L|\le C/L$. Equation~\eqref{noexchange} uses the
+internal flux. The population equation differentiates the cutoff
+integral with the actual flux. Its total variation on the time
+neighborhood is at most
+\[
+ \frac{C_{a,L}}{\epsilon_n}
+ \left(\int\mathcal D_0\,d\sigma_n\right)^{1/2}
+ \left(\int\mathcal D_{0,b}\,d\sigma_n\right)^{1/2}=o(1)
+\]
+by Cauchy--Schwarz and \eqref{compacthyp}. At every regular slice
+the limiting density vanishes beyond $L$ by \eqref{stationlimit}
+and the same extinction calculation. Thus the cutoff measures
+its entire retained mass.
+
+For each row cover the open set of times when its limiting field is nonzero by
+countably many such neighborhoods and extract for the corresponding cutoffs at
+one regular slice in each. The vanishing variation fixes the limit throughout
+each neighborhood, consistently on overlaps. At times when the limiting signal
+of a row vanishes, that row is zero at regular slices by the strictly positive
+diagonal. It follows that the positive mass of any active row is locally
+constant, and so are the masses (possibly zero) of all neighbors because each
+neighbor feels its signal. By a finite propagation through positive neighbors,
+every connected component of the active rows is fixed locally with fixed
+masses. On those neighborhoods the profile is fixed up to a common radial
+dilation by \sect{sec:3}.
+
+\paragraph{Components moving at different rates.}
+
+We detail the geometry of the limiting path to account for possible loss of
+entire groups at infinity. For each nonempty connected subset $J$ of indices
+let $\mathcal O_J$ consist of the open neighborhoods on which it is an active
+connected component as obtained above, taking their union. Equivalently the
+rows in $J$ feel a signal and have positive locally fixed mass, and the
+adjacent exterior rows feel a signal and have zero locally fixed mass. This
+definition agrees with the components on regular slices. On each interval of
+$\mathcal O_J$ the component masses are constant. The projection of $h_*$ onto
+the span of $\{r_i:i\in J\}$ is the signal $h_J$ of that component at regular
+slices, because different active components have orthogonal spans. It is a
+dilation of a single fixed profile, by uniqueness. Its norm determines its
+length $a$ by $\|h_J\|_2=a^{-b_0}\|h_{J,1}\|_2$.
+
+The projection is continuous. It cannot vanish inside such an interval since
+the rows of $J$ feel a nonzero signal there. Thus the dilation description
+extends by continuity to the interval and $a$ is locally absolutely continuous.
+At any interior endpoint of such an interval the projection must tend to zero.
+Otherwise the length tends to a finite positive value and every row of $J$ and
+every adjacent row still feels a strictly inward field somewhere, by the
+finite-scale profile and the nonnegative interactions. The local mass argument
+would extend the very same active component across the endpoint. Thus the
+projection extended by zero off $\mathcal O_J$ is absolutely continuous on
+compact interior intervals, with speed bounded by $\|\partial_q h_*\|_2$. To
+see this across countably many endpoints, sum the variation estimates on the
+open subintervals, using the zero traces. This also shows that at almost every
+time its derivative is zero where the extension vanishes.
+
+Set $T_J=(d-2)h_J+x\cdot\nabla h_J$ on these intervals and zero off them. The
+ratio $\|T_J\|_2/\|h_J\|_2$ is constant on each interval and lies between $b_0$
+and $d-2$. The upper bound follows from the positive source formula. For the
+lower bound differentiate the squared norm under compression, obtaining
+$\langle T_J,h_J\rangle=b_0\|h_J\|_2^2$. Consequently $\|T_J\|_2^2$ is
+absolutely continuous on compact interior intervals as well. Where the length
+varies, put $c_J=-(\log a)'$. Then
+\[
+ \partial_q h_J=c_J T_J,\qquad
+ \frac{d}{dq}\|T_J\|_2^2=2b_0 c_J\|T_J\|_2^2 .
+\]
+
+At regular slices $h_*=\sum_J h_J$, $T_*=\sum_J T_J$, with
+orthogonal spans for distinct active groups. The first equality
+extends by continuity. There are only finitely many subsets. Summing
+the derivative formulas and using the zero extensions yields
+\eqref{speed} with $L=\sum_J\|T_J\|_2^2$. On the interior,
+$|L'|\le C\sup_q\|h_*\|_2\|\partial_q h_*\|_2$, so $L$ extends
+absolutely continuously to the endpoints. No common dilation rate
+has been imposed.
+
+Finally \eqref{l2defect} with $L=1$ there and $|T[f_n]|\le(d-2)|H[f_n]|$
+give $\|T[f_n]\|_2\le C+C z_n$ with $z_n\to0$ in $L^2_q$.
+Projection onto the closed $L^2_x$ ball of radius $C$ changes these
+fields by $o(1)$ in $L^2_qL^2_x$. For the projections apply dominated
+convergence using the regular slices. This proves the strong
+space-time assertion.
+\end{proof}
+
+\section{Negative energy in higher dimensions}\label{negativehigh}
+
+On the unforced block return to physical time, suppose $E=-Y<0$, and assume for
+contradiction a global trajectory. Put $D=Y'=\mathcal D_0+\tau\|h_t\|_2^2$.
+Apply \eqref{negative} with $R=C_*Y^{-1/(d-2)}$ and \eqref{l2defect} with
+$L=R$. Then
+\begin{equation}\label{diflower}
+ \begin{aligned}
+ Y&\le C\big((R+B_h+R^{-b_0})\sqrt D+R^2D\big),\\
+ D&\ge c\,Y^2/(B_h+Y^\beta)^2\qquad(Y\ge Y_{\min}>0).
+ \end{aligned}
+\end{equation}
+Indeed if the last term dominates, $D\gtrsim Y/R^2= C Y^{2-2\beta}$. Constants
+may depend on the fixed $Y_{\min}$. If $Y$ stayed bounded then $B_h\le C(1+\sqrt t)$ by the
+dissipation integral, and \eqref{diflower} would force logarithmic divergence
+of $Y$. Thus $Y\to\infty$. It is strictly increasing, with inverse locally
+Lipschitz on its positive range by \eqref{diflower}. Since
+$|B_h'|\le\sqrt{D/\tau}$, we have
+\begin{equation}\label{lograte}
+ \left|\frac{d B_h}{d\log Y}\right|\le C(B_h+Y^\beta).
+\end{equation}
+
+We will show the following estimate with a constant $C_d$ independent of the
+band ratio $K>1$. Along \emph{any} sequence of bands $Y_0\to\infty$, $Y_0\le
+Y\le K Y_0$ with $B_0=B_h(Y_0)$ satisfying $B_0/Y_0^\beta\to\infty$,
+\begin{equation}\label{bandbound}
+ \limsup B_h(KY_0)/B_0\le C_d K^\beta.
+\end{equation}
+Here $B_h(Y)$ uses the inverse just defined. The weaker estimate
+\eqref{lograte} alone would have an uncontrolled exponent.
+
+\subsection{A band with large signal norm}\label{band}
+
+For fixed $K$, \eqref{lograte} bounds $B_h/B_0$ above and away from zero on
+such bands, with constants depending on $K$. The lower estimate follows by
+integrating backwards from any point. The duration is at most $C_K B_0^2/Y_0$
+by \eqref{diflower}. Use length $l=B_0^{-1/b_0}$ and mass-preserving spatial
+scaling based at the start of the band, now keeping the physical heat time
+factor $\tau$. Put
+\[
+ \epsilon=l^{d-2},\qquad \delta=\epsilon Y_0\to0,\qquad
+ s=(t-t_0)/l^2,\qquad q=\delta s .
+\]
+Thus $\epsilon/\delta=1/Y_0\to0$ and $dq/dt=Y_0/B_0^2$. Index scaled quantities
+by $n$ when necessary. With $P_n=Y/Y_0$, and $\mathcal D_0$ now evaluated on
+the scaled pair, the exact equations are
+\begin{equation}\label{scaledband}
+ \begin{split}
+ &\epsilon f_{i,s}=\operatorname{div}(\sqrt{f_i}G_i),\qquad
+ e=\tau h_s=\tau\delta h_q,\qquad E(f,h)=-\delta P_n,\\
+ &\frac{dP_n}{dq}=\mathcal D_0/(\epsilon\delta^2)+\tau\|h_q\|_2^2,
+       \qquad 1\le P_n\le K,\qquad
+       c_K\le\|h\|_2=B_h/B_0\le C_K .
+ \end{split}
+\end{equation}
+The $q$-intervals $[0,Q_n]$ have bounded length. Pass to
+$Q_n\to Q_\infty$. If $Q_\infty=0$, the endpoint norm ratio tends
+to one by Cauchy--Schwarz. Otherwise apply \lem{path} with heat time
+$\sigma_n=s=q/\delta$. Indeed \eqref{scaledband} gives
+\[
+ \int(\mathcal D_0+z^2)\,dq=O_K((1+\epsilon)\delta^2),\qquad
+ \epsilon^{-1}\int\mathcal D_0\,ds=O_K(\delta).
+\]
+The actual and internal fluxes agree. The upper and lower bounds
+on $\|h\|_2$ pass to the limiting curve. Only the upper one is
+needed for the lemma.
+
+\subsection{Virial limit and the cost of dilation}\label{viriallimitsec}
+
+Extract a monotone limit $P$ of $P_n$ between 1 and $K$. In distributions on
+the open interval, \eqref{scaledband} yields $dP\ge\tau\|\partial_q
+h_*\|_2^2\,dq$. We claim also
+\begin{equation}\label{viriallimit}
+ (d-2)P\le\tau\langle \partial_q h_*,T_*\rangle
+                    \quad\text{almost everywhere}.
+\end{equation}
+Indeed \eqref{negative} is a snapshot inequality and applies with $Y$ there
+replaced by $\delta P_n$. Take $R=\delta^{-a}$ with $1/(d-2)<a<1/2$. After
+division by $\delta$, the first error is $O(\delta^{a(d-2)-1})$
+and the flux error is $O_K(R\sqrt\epsilon)$ in $L^2_q$ by
+\eqref{scaledband}. Both vanish since $\epsilon/\delta\to0$ and
+$a<1/2$. The remaining term is $\tau\langle h_q,T_R[f]\rangle$.
+By the tail estimate following \eqref{l2defect},
+$\|T_R[f]-T[f]\|_2\le C R^{-b_0}$ uniformly in $q$. Thus
+\lem{path} gives strong convergence of $T_R[f]$ in $L^2_qL^2_x$.
+Pairing with the weakly converging $h_q$ proves \eqref{viriallimit}.
+
+Let $L$ be as in \eqref{speed}. It is bounded away from zero
+on this band. This choice of $L$ permits distinct simultaneous
+dilation rates. Replacing it by the squared norm of the total
+signal would lose the derivative identity.
+
+Write $A_*=\langle T_*,\partial_q h_*\rangle>0$ by \eqref{viriallimit}.
+Cauchy--Schwarz and the absolutely continuous part of the dissipation
+inequality give
+\[
+ \frac{P'_{\rm ac}}P\ge
+       \frac{\tau A_*^2}{L P}\ge(d-2)\frac{A_*}{L}
+       =\frac{d-2}{2b_0}(\log L)' .
+\]
+The singular variation of $\log P$ is nonnegative. Integrating on interior
+intervals and passing to the endpoints using continuity of $\|h_*\|_2$ gives
+$\|h_*(Q_\infty)\|_2/\|h_*(0)\|_2\le (d-2)K^\beta/b_0$.
+This proves \eqref{bandbound}.
+
+\subsection{Finite physical time}\label{finite}
+
+Choose $\beta<\gamma<1/2$ and then $K$ so large that $C_d K^\beta<K^\gamma/2$.
+For all sufficiently large starting levels with $B_0\ge Y_0^\gamma$,
+\eqref{bandbound} gives $B_h(KY_0)\le K^\gamma B_0$ by contradiction along a
+sequence. If $B_0<Y_0^\gamma$, \eqref{lograte} gives $B_h(KY_0)\le C_K
+Y_0^\gamma$. Iterating on the geometric levels and using \eqref{lograte}
+between them yields $B_h(Y)\le C Y^\gamma$. Now \eqref{diflower} gives $Y'\ge c
+Y^{2-2\gamma}$ at large $Y$, with exponent strictly greater than one. Global
+existence is impossible.
+
+This proves the negative-energy assertion in every dimension. For $S>1$, on the
+selected block let $f$ be the radial equilibrium of \sect{sec:3} at multiplier
+$\lambda=1/S$. Its stationary virial gives $U(f)=\lambda W(f)$. Initialize with
+this density and $h^0=H[f]$ at the original coefficients. Then
+$E=(\lambda-1)W(f)<0$.
+This also gives explicit collapsing data with instantaneous initialization.
+\sect{unit} removes the energy sign from the higher-dimensional radial result.
+
+\section{Removing the energy sign in higher dimensions}\label{unit}
+
+We apply \lem{path} on unit intervals of expanding time. The term $\langle
+e,T_R\rangle$ in \eqref{virialheat} need not be small near a very concentrated
+core. On intervals late in the expansion its integral can be evaluated to
+leading order from a change in the scale of the core. This change will cancel
+with a correction at the two endpoints. No derivative of the correction on
+arbitrary signals is required.
+
+Suppose a radial solution on a connected supercritical block is global. By
+\sect{negativehigh}, $E\ge0$ and the total physical dissipation is finite. Use
+expanding time $s=\log l$ as in \sect{low}. Write $h^{\rm ph}(s)$ and $u^{\rm
+ph}(s)$ for the original functions at $t=(e^{ds}-1)/d$, with their original
+space variable. Define
+\[
+ Z(s)=\tau e^{-2s}\|h^{\rm ph}(s)\|_2^2,\quad
+ w(s)=\sqrt\tau e^{-s}\|\partial_s h^{\rm ph}(s)\|_2,\quad
+ I(s)=\tau e^{-2s}\langle\partial_s h^{\rm ph}(s),T[u^{\rm ph}(s)]\rangle.
+\]
+In the spatially expanded variables of \sect{low}, $w^2=l^{d-2}z^2/\tau$ and
+$I=\langle e,T[f]\rangle$. The gap proof \eqref{radialgap}--\eqref{radialtail}
+worked for all $d\ge3$.
+
+For all sufficiently large $s$ and $R$, whenever $\mu(R)\le\delta$ as in
+\eqref{radialgap}, the calculation before \eqref{lowdrop} gives constants
+$c_1,c_2>0$ independent of both such that
+\begin{equation}\label{expdrop}
+ \mathcal E_R'\le -c_1-c_2(p^2+w^2)-I.
+\end{equation}
+In fact use \eqref{h1error} with large fixed $A$, then \eqref{radialtail}
+exactly as in \sect{low}. Replacing $T_R$ by $T$ costs $C R^{-b_0}z$ by
+\sect{l2scales}, absorbed by a fraction of $p^2+w^2$ and the gap. Moreover
+\eqref{l2defect} in the expanded variables with $L=1$ gives
+\begin{equation}\label{lagbound}
+ |I|\le C w(\sqrt Z+e^{-(d-2)s/2}+e^{-(d-2)s}w),\qquad
+ Z'\le 2\sqrt Z\,w-2Z.
+\end{equation}
+For example $\|h\|_2=l^{b_0}\|h^{\rm ph}\|_2$ in those variables. Consequently
+\begin{equation}\label{partialunit}
+ (\mathcal E_R+Z)'\le C(1+Z)-c_3(p^2+w^2)
+\end{equation}
+under the same conditions, after increasing the starting time.
+
+\subsection{An endpoint functional}
+
+Use the real Hilbert space of radial square-integrable signals. On its unit
+sphere consider the set of all $H[f]$ of norm one for stationary radial
+profiles as in \eqref{stationlimit} with masses between zero and the prescribed
+masses, allowing absent rows. This set is compact. Indeed the proof of
+\eqref{nearzero} and the annular compactness argument in \lem{path} apply with
+$z=\mathcal D_0=0$, and give strong convergence of both $H[f]$ and $T[f]$. The
+limits again satisfy \eqref{stationlimit}, including the center regularity
+proved there. Thus $\|T[f]\|_2^2$ is a well-defined continuous function of the
+signal on this set, taking values in $[b_0^2,(d-2)^2]$. Use the Tietze
+extension theorem on the metric sphere to extend it continuously with this
+range, calling the extension $j$. If the set is empty take a constant in the
+range.
+
+For $S_a h(x)=a^{d-2}h(ax)$ define
+\[
+ \mathcal B(h)=\|h\|_2^2 j(S_{\|h\|_2^{-1/b_0}}h),\qquad \mathcal B(0)=0.
+\]
+This is continuous, comparable to $\|h\|_2^2$, and satisfies $\mathcal B(S_a
+h)=a^{2b_0}\mathcal B(h)$. On the stationary family it equals $\|T[f]\|_2^2$.
+Put
+\[
+ \mathcal A_R(s)=\mathcal E_R(s)+
+       \frac{\tau e^{-2s}}{2b_0}\mathcal B(h^{\rm ph}(s)).
+\]
+We claim that for all sufficiently late unit intervals $[s_0,s_0+1]$ and all
+sufficiently large $R$ on which the tail condition holds throughout,
+\begin{equation}\label{unitdrop}
+             \mathcal A_R(s_0+1)-\mathcal A_R(s_0)\le-c_1/2 .
+\end{equation}
+
+\subsection{Proof of the unit-interval estimate}
+
+Otherwise take violating intervals with $s_n\to\infty$, allowing $R$ to vary
+above the fixed lower bound in \eqref{expdrop}. Set
+\[
+ M_n=1+\max_{0\le q\le1} Z(s_n+q).
+\]
+By \eqref{expdrop}, \eqref{lagbound}, Young's inequality and the bound on the
+endpoint corrections, a violation implies
+$\int_{s_n}^{s_n+1}(p^2+w^2)\le C M_n$.
+Pass to $M_n\to M_\infty\in[1,\infty]$. Use a \emph{fixed spatial length on
+each interval}
+\[
+ a_n=(e^{s_n}\sqrt{M_n})^{-1/b_0},\qquad
+ h_n(q)=S_{a_n} h^{\rm ph}(s_n+q),\qquad
+ f_n(q,x)=a_n^d u^{\rm ph}(s_n+q,a_n x).
+\]
+Then
+\[
+ \tau e^{-2q}\|h_n\|_2^2=Z/M_n,\qquad
+ \tau e^{-2q}\|\partial_q h_n\|_2^2=w^2/M_n .
+\]
+The signals are bounded in $H^1_q(L^2_x)$ on $[0,1]$.
+
+To apply \lem{path} put $\epsilon_n=a_n^{d-2}$. The heat time
+$\sigma_n$ on this fixed spatial scale satisfies
+$d\sigma_n/dq=e^{d(s_n+q)}/a_n^2\to\infty$ uniformly. In these variables
+\begin{equation}\label{heatunits}
+ \begin{gathered}
+ \epsilon_n f_{i,\sigma_n}=\operatorname{div}(\sqrt{f_i}G_i),
+ \qquad e_n=\tau \partial_{\sigma_n} h_n,\\
+ \frac1{\epsilon_n}\int\mathcal D_{0,n}\,d\sigma_n
+     =a_n^{d-2}\int_{t(s_n)}^{t(s_n+1)} D_u\,dt\longrightarrow0.
+ \end{gathered}
+\end{equation}
+The last limit follows from finite physical dissipation. The two
+fluxes coincide. Since $\inf\sigma_n'\to\infty$,
+$\int_0^1\mathcal D_{0,n}\,dq\to0$ as well.
+Also $e_n=\tau(\sigma_n')^{-1}\partial_q h_n$ tends to zero
+in $L^2_qL^2_x$. These are precisely \eqref{compacthyp}.
+
+Lemma~\ref{path} gives uniform strong $L^2_x$ convergence of
+$h_n$, weak convergence of its derivatives and strong space-time
+$L^2$ convergence of $T[f_n]$. At regular slices
+$L=\mathcal B(h_*)$ by the stationary description, including when
+the signal vanishes. Continuity extends this equality to the closed
+interval. Hence \eqref{speed} gives
+\begin{equation}\label{curlimit}
+ \mathcal B(h_*)'=2b_0\langle T_*,\partial_q h_*\rangle,\qquad
+ T_*=(d-2)h_*+x\cdot\nabla h_*
+\end{equation}
+almost everywhere, with absolute continuity up to the endpoints.
+Only the limiting stationary family is used in this differentiation.
+
+Now
+\[
+ \frac{I(s_n+q)}{M_n}=\tau e^{-2q}
+                   \langle\partial_q h_n,T[f_n]\rangle .
+\]
+In particular the limiting lag and endpoint corrections combine as
+\[
+ -\frac{\tau}{2b_0}\int_0^1 e^{-2q}\frac d{dq}\mathcal B(h_*)\,dq
+ +\frac{\tau}{2b_0}[e^{-2q}\mathcal B(h_*)]_0^1
+ =-\frac{\tau}{b_0}\int_0^1 e^{-2q}\mathcal B(h_*)\,dq .
+\]
+
+Integrate \eqref{expdrop}, divide by $M_n$, add the two endpoint corrections
+with their respective signs and take an upper limit. The strong-weak pairing
+and \eqref{curlimit} give
+\[
+ \limsup_n\frac{\mathcal A_R(s_n+1)-\mathcal A_R(s_n)}{M_n}
+ \le -\frac{c_1}{M_\infty}
+     -\frac{\tau}{b_0}\int_0^1 e^{-2q}\mathcal B(h_*(q))\,dq .
+\]
+For finite $M_\infty$ this contradicts violation of \eqref{unitdrop}. For
+infinite $M_\infty$ the maximum of $\tau e^{-2q}\|h_*(q)\|_2^2$ is one by
+uniform convergence. Thus the last integral is strictly positive, again a
+contradiction. This proves \eqref{unitdrop}.
+
+\subsection{Closing the tail estimate}
+
+Fix a starting time late enough for \eqref{expdrop}--\eqref{unitdrop}. By
+\eqref{partialunit} and comparability, on any initial part of a unit interval
+on which the tail condition holds,
+\[
+ \mathcal E_R+Z\le C(1+\mathcal A_R(\text{left endpoint}))
+\]
+with a fixed $C$. At the starting time $\mathcal A_R=o(R^2)$, since only the
+truncated moment depends on $R$. Choose a single large radius so the last upper
+bound with that initial value is less than $(\min w_i)R^2\delta/4$. As
+$\mathcal E_R\ge J_R\ge(\min w_i)R^2\mu(R)/2$, continuity keeps the condition
+valid through the first unit interval. Estimate \eqref{unitdrop} decreases the
+endpoint value, so the same argument applies inductively. Eventually $\mathcal
+A_R$ would be negative. This contradiction completes Theorem~\ref{thm:D}(ii) in
+every dimension.
+
+\section{Directed networks of parabolic blocks}\label{network}
+
+We prove Theorem~\ref{thm:E}. The component order separates two
+estimates. A bound on a finite time interval suffices to pass
+existence from one component to the next. A bound independent of
+the duration of the input is needed to propagate the linear peak
+estimate.
+
+\subsection{Bounded inputs on finite intervals}\label{topo}
+
+Treat components in topological order, retaining their internal coefficients in
+\eqref{gramenergy}. In this section $b_i$ in \sect{energy} also includes the
+heat solution forced by the preceding components. Thus $h^0=0$ and
+\[
+ \tau_C b_{i,t}=\Delta b_i+p_i,\qquad
+ p_i=\sum_{j\notin C}\chi_{ij}u_j,\qquad b_i^0=v_i^0 .
+\]
+Equation \eqref{energyid} still holds exactly. If predecessors have bounded
+populations on $[0,T]$, then $G_b=\max_i\sup_{[0,T]}\|\nabla
+b_i\|_\infty<\infty$ by the heat formula. For $S_C\le1$, \eqref{energyid}
+bounds $E$ and the integrated $D_u+\tau_C\|h_t\|_2^2$ by a constant depending
+on $T$ and $G_b$. For $S_C<1$, coercivity and \eqref{ceiling} give a finite
+bound through $T$.
+
+At $S_C=1$ suppose the first hitting times of arbitrarily high $U$ accumulate
+at a finite maximal time. Use the crossing bands of \sect{cross} with
+$\ell\downarrow0$. Their physical durations $\Delta t$ tend to zero by
+continuity on compact lifespan intervals. The ceiling follows from
+\eqref{ceiling} on the component and its predecessors up to the first hit,
+since the preceding rows are bounded, or directly from \eqref{driftcond} with
+the extra bounded drift. In scaled variables $F,E=O_T(\ell^{d-2})$ and
+\[
+ \int_I(D_f/\epsilon+\widehat\tau\|h_s\|_2^2)\,ds=O_T(\ell^{d-2}),\qquad
+ \int_I\|\nabla b\|_\infty^j\,ds
+ \le C G_b^j\frac{\ell^{j(d-1)-2}}{\ell^{d-2}+\tau_C}\Delta t=o(1)
+ \quad (j=1,2).
+\]
+Here $D_f$ excludes the incoming drift and $\epsilon,\widehat\tau$ are as in
+\sect{cross}. In \eqref{correctedmoment} bound the entire $b$ term by
+$C\|\nabla b\|_\infty$ using the fixed bounded field and masses, with no
+spatial differentiation of the input. The center and scale estimates use the
+actual flux as before. For $j=1$ and $d=3$ it is $\Delta t\to0$ that gives
+smallness
+even though the power of $\ell$ is zero. Thus $\int_I z^2=o(1)$ and the
+decrease of $\mathcal J$ is $o(1)$, contradicting the same endpoint drop. This
+gives continuation through every finite time. Induction proves global
+existence. The finite-endpoint argument in \sect{energy} also works for $S_C>1$
+with $G_b$ bounded, since only \eqref{energyid} and time integrability on a
+finite interval were needed there. At a finite endpoint take a failing
+component with all predecessors extendible, possible by the finite acyclic
+order and uniqueness for upstream subsystems. Its peak diverges as a limit.
+
+\subsection{A uniform estimate for a strictly subcritical component}\label{strict}
+
+Assume all predecessors are bounded by $C B_*$ for all time. We prove $U\le C'
+B_*^\theta$ on this component. Suppose there is a sequence of first hits
+$E=\ell^{2-d}$ with $\ell^d B_*=\delta\to0$. Such hits would be necessary if
+the bound failed, since $E\ge (1-S_C)U$ and $E(0)=U(0)\le C B_*^\theta$. Use
+the spatial units of \sect{cross}, suppressing the new subscripts. Up to the
+first hit, $E\le1$ and $U$ is bounded. The source $p$ now has bounded mass and
+peak $O(\delta)$, and the initial data generating $b$ satisfy the same
+estimates in absolute value. Uniformly in rescaled time,
+\begin{equation}\label{smallinput}
+ \|b\|_\infty\le C\delta^\theta,\qquad
+ \|\nabla b\|_\infty\le C\delta^{1-1/d},\qquad
+ \|\nabla b\|_2\le C\delta^{\theta/2}.
+\end{equation}
+Use the heat-age representation including the initial Newtonian data, splitting
+at $\delta^{-2/d}$. For the last bound integrate $C\sqrt\delta\,s^{-1/2}$ up to
+the split and $C s^{-1/2-d/4}$ thereafter. The internal heat drift satisfies
+the estimate preceding \eqref{ceiling}. Hence the rescaled populations have a
+uniform ceiling. The following two clocks are needed because $\ell$ can tend to
+infinity as well as to zero.
+
+For $\ell\ge1$ use population time $q=t/\ell^d$. Then
+\[
+ E_q\le-\tfrac12 D_f-\ell^{d-2}\|e\|_2^2/\tau_C+C\|\nabla b\|_\infty^2 ,
+ \qquad e=\Delta h+\rho[f].
+\]
+For $\ell\le1$ use heat time $q=t/\ell^2$ and put $\epsilon=\ell^{d-2}$. Then
+\[
+ \left(E-\sum_i w_i\int f_i b_i\right)_q
+ =-D_{f,b}/\epsilon-\|e\|_2^2/\tau_C-\sum_i w_i\int f_i b_{i,q}.
+\]
+The left correction is $o(1)$ uniformly. On every interval of heat time of
+length at most one the last term has integral in absolute value $o(1)$ by the
+ceiling and mass, since testing the $b$ equation with $b_q$ gives
+\[
+ \int\|b_q\|_2^2\,dq\le C\|\nabla b(\text{left endpoint})\|_2^2+
+                  C\int\|p\|_2^2\,dq\le C(\delta^\theta+\delta).
+\]
+This identity with the input uses the product rule of \sect{energy}, valid on
+compact time intervals.
+
+In either clock the first hit of 1 must be more than one time unit after zero,
+as $E(0)=O(\delta^\theta)$. Integrate from each earlier point of its preceding
+unit interval to the first hit. The stopping rule and the upper variation
+estimate give $E=1+o(1)$ uniformly and $\int(D_f+\|e\|_2^2)=o(1)$, using
+\eqref{smallinput} to remove $b$ from the flux. Take a slice with both errors
+tending to zero. Then
+$\|\nabla(h-H[f])\|_2\to0$.
+Indeed in Fourier variables $|\widehat h|+|\widehat H|\le C|\xi|^{-2}$ by the
+heat history and the mass bound. The squared gradient below frequency $r$
+therefore costs $C r^{d-2}$ and above it costs $r^{-2}\|e\|_2^2$.
+
+These slices cannot vanish locally up to translations. If the largest mass in a
+unit ball vanished then $\|\nabla H[f]\|_\infty\to0$ by the ceiling near zero,
+covering fixed balls by unit balls and using the distant kernel bound. Thus
+$D_f\to0$ and the gradient approximation would give $\|\nabla
+f_i^\alpha\|_2\to0$ by the ceiling and mass. Sobolev and interpolation with the
+mass imply $U\to0$, contrary to $E\to1$ and the small signal defect. Therefore
+translate a fixed positive amount of mass into a unit ball. The same gradient
+estimates now bound $\|\nabla f_i^\alpha\|_2$ uniformly. Local compactness and
+the ceiling give strong local convergence in every finite $L^p$ after
+extraction. The Newtonian gradients converge locally uniformly by the same
+kernel split. Passing in $G_i\to0$ gives the stationary zero-flux equation for
+a nonzero bounded integrable limit, with individual masses at most the original
+ones.
+
+Use only its positive rows. Distinct connected groups among them have no mutual
+interaction by internal balance. A group without an edge cannot be nonzero,
+since its pressure gradient would vanish on positive sets and its $\alpha$
+power would have zero weak gradient. Each remaining group is a bounded
+stationary solution as in \sect{rigid}, hence has quotient one at its retained
+masses. The full quotient cannot be smaller, since missing mass may be added in
+arbitrarily diffuse distant bumps, as in \sect{identify}. This contradicts
+strict subcriticality and proves the estimate. Scaling \eqref{ceiling} by
+$B_*^{-1/d}$ proves the population bound. Starting with Theorem~\ref{thm:D} for
+the sources and using this argument down the graph proves sufficiency for the
+uniform estimate.
+
+\subsection{Collapse with weak input over long intervals}\label{weak}
+
+For supercriticality choose a supercritical component and restrict first to it
+and its predecessors. Use common-center radial data. For any prescribed finite
+time $T$ and any $\eta>0$ the predecessors can be made to exist through $T$
+with
+$\|\nabla b\|_\infty\le\eta$ there, where $b$ includes their contribution to
+the initial signal in the instantaneous convention. Indeed spread all
+predecessor masses to have peaks at most $H/2$, with $H$ small. Their initial
+gradients are $O(H^{1-1/d})$ for instantaneous data, zero otherwise. Up to the
+clipped height $2H$ the forced gradient is at most $C H\sqrt T$. For the
+initial gradient in the instantaneous case make the actual initial peaks
+smaller still, at most $\zeta H$ with $\zeta>0$ fixed sufficiently small. In
+\eqref{driftcond} with $R^d=C/H$ the pressure slope is a fixed positive
+multiple of $H^{1-1/d}$. First choosing $\zeta$ and then $H$ gives the strict
+comparison, also with the relative perimeter constant of \sect{heatsol}. The
+construction there gives the stated bound for all predecessors, and the same
+heat estimates bound their input to the chosen component. Its internal signal
+is initialized separately.
+
+We use the negative-energy argument uniformly. There cannot exist a
+sequence of radial solutions on intervals of lengths $n\to\infty$ with the
+following properties at their left endpoints and throughout the intervals.
+
+\begin{itemize}
+
+\item The internal energy starts in $[-C,-c]$ with $c>0$. For $d>4$ the initial
+$B_h$ is bounded uniformly.
+\item The radial inputs in the internal heat history have uniformly bounded
+mass norms and satisfy the estimates leading to \eqref{hist} with a common
+constant, as happens for uniformly bounded initial source masses and the fixed
+population masses. The estimates apply also at rescaled lengths.
+\item The additional radial drift has $\|\nabla b\|_\infty\le n^{-2}$.
+
+\end{itemize}
+
+In time measured from the left endpoint take $Y=-E+C_0 n^{-4}t$. By
+\eqref{energyid} choose $C_0$ so that
+\[
+ D=Y'\ge\tfrac12 D_u+\tau_C\|h_t\|_2^2,
+ \qquad -E=Y-O(n^{-3}),\qquad Y\ge c .
+\]
+All snapshot identities in \sect{radial} concern the \emph{internal} drift and
+still hold. Thus \eqref{negative} with $-E$ yields the same differential lower
+bound in dimensions three and four up to fixed constants, an immediate
+contradiction. In higher dimensions \eqref{diflower} and \eqref{lograte} hold
+with uniform constants, and \eqref{bandbound} holds for every sequence of
+complete bands whose starting energies tend to infinity and for which
+$B_0/Y_0^\beta\to\infty$.
+
+Here are the details of the last assertion. Apply exactly the scaling in
+\sect{band}. The identity for $P_n'$ in \eqref{scaledband} becomes a lower
+bound, with factor $1/2$ on the population term and the \emph{full} factor
+$\tau_C$ on the signal term. The energy on the band is $-\delta(P_n+o(1))$,
+since the added slope contributes $O(n^{-3}/Y_0)$ inside the parentheses. Thus
+in $q$ the first
+line of \eqref{compacthyp} still holds. For the second line the
+actual flux differs from the internal flux. In heat time $s=q/\delta$
+we have
+\[
+ \epsilon^{-1}\int \mathcal D_{0,b}\,ds
+ \le C\epsilon\int_{\rm band}(D_u+n^{-4})\,dt
+ \le C_K \epsilon (Y_0+n^{-3})=O_K(\delta)
+\]
+and the same bound for $\mathcal D_0$. This is the second
+line of \eqref{compacthyp}. In particular the cutoff variation in
+\lem{path} is small by the geometric mean of these bounds. The
+lemma therefore gives the same dilation identity and convergence.
+In \eqref{viriallimit} the extra error after division by $\delta$
+is $O(n^{-3}/Y_0)$. The inequalities \eqref{viriallimit} and
+$dP\ge\tau_C\|\partial_q h_*\|_2^2\,dq$ retain the same coefficient
+$\tau_C$. The logarithmic estimate and \eqref{bandbound} follow.
+
+Choose $K,\gamma$ as in \sect{finite}. The contradiction by sequences gives the
+large-level estimate there uniformly on every complete band along this family,
+after ignoring finitely many members. More explicitly, failure arbitrarily far
+out in the sequence at arbitrarily large starting levels would supply a
+violating sequence for \eqref{bandbound}. On the initial bounded range of $Y$,
+\eqref{lograte} bounds $B_h$ by its bounded starting value and a fixed
+constant. It also controls a final incomplete band. Consequently $B_h\le C
+Y^\gamma$ on all these intervals with a common constant. Integration of $Y'\ge
+c' Y^{2-2\gamma}$ gives a common upper bound on their lengths, a contradiction.
+This argument does not assume the solutions have infinite duration.
+
+\paragraph{Instantaneous initialization.}
+Take the supercritical radial profile in \sect{finite}, initializing $h^0=H[f]$ and putting the initial contribution of all predecessors into $b^0$. It has fixed negative internal energy. Applying the preceding construction with $T=n$ and $\eta=n^{-2}$ proves collapse for some radial data.
+
+\paragraph{Zero initialization.}
+Here $h$ needs time to form. Use a \emph{fixed sufficiently large} initial spatial length $l$ for the same equilibrium profile $f^0$ so that in the scaled heat time $s=t/l^2$ the population coefficient $\epsilon=l^{d-2}$ is large. In these units let $h_{\rm fr}$ solve the heat equation from zero with source $\rho[f^0]$ held fixed. Since $h_{\rm fr}(s)=H[f^0]-e^{s\Delta/\tau_C}H[f^0]$, choose a finite $S$ so $E(f^0,h_{\rm fr}(S))<0$ by strong heat decay in $\dot H^1$. We justify that the internal energy is negative at $S$ uniformly for all sufficiently large $l$ and scaled additional gradients at most one.
+
+Until time $S$ or loss of boundedness, while $U\le U(f^0)+1$, \eqref{ceiling}
+with the bounded extra drift gives a fixed ceiling, hence a fixed internal
+gradient bound. Testing the population equation with its pressure gives $U_s\le
+C/\epsilon$. Integrating also bounds the squared norm of the total flux divided
+by the density over this time interval by $C\epsilon$. Thus the first hit of
+$U(f^0)+1$ cannot occur by $S$ for large $l$, and continuation indeed gives
+existence until $S$. Testing against bounded Lipschitz functions shows the
+populations converge weakly to $f^0$ uniformly on $[0,S]$ with error
+$O_S(\epsilon^{-1/2})$ in that dual norm. Lower semicontinuity and $U\le
+U(f^0)+O_S(1/\epsilon)$ give strong $L^m$ convergence uniformly by uniform
+convexity, then strong $L^2$ by the ceiling. The heat formula with its
+integrable gradient kernel gives convergence of $h(S)$ to $h_{\rm fr}(S)$ in
+$\dot H^1$. Interpolation with the mass gives convergence of the Newtonian
+energies as well. This proves the asserted strict negativity with a fixed
+margin in scaled units.
+
+Now fix such an $l$ and use the small predecessors with $T=l^2 S+n$. Their
+physical gradient bound $n^{-2}$ implies the scaled preliminary bound for all
+large $n$. At $l^2 S$ the physical internal energy lies in a fixed compact
+negative interval. The physical $B_h$ for $d>4$ is bounded by the heat formula
+on this fixed interval, and \eqref{hist} holds throughout. The long-interval
+contradiction applies again. Additional rows downstream cannot affect this
+subsystem. If any other subsystem breaks down sooner the full array still
+collapses by \sect{topo}. This proves the supercritical assertion in both
+initialization conventions.
+
+\subsection{Necessity of the uniform bound criterion}\label{fastlimit}
+
+Here a limit over bounded data suffices. In fact for \emph{any} fixed array,
+suppose the instantaneous evolution from a bounded datum $f^0$ exists up to a
+finite time $T$. For \eqref{heat} take initial densities $l^{-d} f_i^0(x/l)$
+with zero or instantaneous signals, and write $f_{i,l}(x,t)=l^d u_i(lx,l^d t)$,
+with signals scaled by $l^{d-2}$. The resulting problem has signal times
+$\tau_i/l^{d-2}\to0$. We claim that for large $l$ the scaled solutions exist
+through $T$ and their densities converge weakly as measures at each time to the
+instantaneous evolution.
+
+Here are details including control up to a possible first high value. Stop at
+$T$ or the first hit of a level $K$ of $\sum_i\int f_{i,l}^m$ strictly above
+the supremum for the instantaneous trajectory on $[0,T]$. Estimate
+\eqref{ceiling} is independent of the signal times by the heat-age formula and
+gives uniform ceilings and gradient bounds up to the stop. The pressure test
+gives uniform space-time bounds on $\nabla f_{i,l}^\alpha$ in $L^2$ and a
+common upper bound for the time derivative of $\sum_i\int f_{i,l}^m$. Thus the
+stopping times are bounded away from zero if $T>0$. Take a subsequential limit
+$T_*$ of the stops. On every compact subinterval before $T_*$ the population
+flux bounds, tightness and local compactness in \sect{heatsol} give strong
+space-time $L^2$ convergence along a subsequence. Bounded Lipschitz test
+integrals have a common $1/2$-H\"older modulus, giving weak convergence at each
+time, also at the moving endpoint.
+
+The scaled signal gradients tend to the instantaneous fields in space-time
+$L^2$ on these interior subintervals. To see this, truncate the heat-age
+integral at $A$. In the bounded range the gradient kernel has integrable
+operator norm $Cs^{-1/2}$, and the time shifts by $\tau_i s/l^{d-2}$ converge
+to zero in $L^2$ by strong convergence and translation continuity, extending by
+zero before the initial time. The initial heat term vanishes in space-time
+$L^2$ by dominated convergence of its $\dot H^1$ norm. The old-age gradient
+tail has spatial $L^2$ norm $O(A^{1/2-d/4})$ by mass, uniformly. This
+identifies the limit equation. The traces follow as in \sect{heatsol} and
+\sect{sec:6}, and uniqueness from Proposition~\ref{wellposed} fixes the entire
+limit. If the level $K$ is hit along a sequence, take times of convergence of
+the diffusion integrals strictly below $T_*$ approaching it, using strong
+space-time convergence and tightness. The common upper derivative bound from
+each such time to the stop contradicts the strict choice of $K$. This proves
+the claim, including the endpoint by the weak modulus.
+
+When a critical component has an incoming arrow and $\Sdir=1$, \sect{sec:5}
+gives bounded data of the specified masses whose instantaneous peak is
+unbounded as time tends to infinity. Given any proposed constant, choose a
+\emph{finite} $T$ violating it by a strict margin in the instantaneous problem.
+A bound $B(t)\le C B(0)$ for all the parabolic data above would survive this
+rescaling and weak convergence at $T$. Testing with nonnegative compactly
+supported functions gives the contradiction. For instantaneous signals
+$B_*/B(0)$ is uniformly bounded by the coefficients and the initial source
+$L^1$ norms are fixed. This proves necessity also for the general estimate and
+completes Theorem~\ref{thm:E}. The lengths $l$ can depend on $T$, so this proof
+does not imply grow-up for one fixed datum.
+
+\subsection{Divergence along a single trajectory}\label{example}
+
+\begin{proposition}[Divergence for a stationary input]\label{grow}
+Take exactly one critical block as in Theorem~\ref{thm:D} and one
+independent critical scalar source $s$. Its only input is its
+self-attraction. The only intercomponent arrow has strength
+$\chi>0$ from $s$ to a row $o$ of the block. Give the source the
+density $F_*$ for $D_s=\chi_{ss}=1$, or
+$F_s=(D_s/\chi_{ss})^{d/2}F_*$ at the corresponding critical mass
+for general positive coefficients. Start the block at $Q_{a,0}$ from
+\sect{stability} and initialize \emph{all} signals instantaneously.
+For any fixed positive signal times on the source and the block,
+and every sufficiently small fixed $a>0$, the solution is global
+and $B(t)\to\infty$ as $t\to\infty$.
+\end{proposition}
+
+\begin{proof}
+The source and its signal stay fixed. In the block use $h^0=H[Q_{a,0}]$ and
+$b_o=\chi N*F_s$, $b_i=0$ for other rows. This is exactly the stationary input
+in the parabolic signal equation. Global existence follows from \sect{topo}. By
+\eqref{energyid} the nonnegative energy
+\[
+ E+\sum_i w_i\int u_i(b_i(0)-b_i(x))
+\]
+has derivative $-D_{u,b}-\tau\|h_t\|_2^2$, where $b_i(0)$ denotes the spatial
+value at the origin. Its initial value $\eta_a$ tends to zero as
+$a\downarrow0$, since the internal energy is initially zero. The observed row
+$o$ therefore has mass outside every fixed ball tending uniformly in time to
+zero, by strict radial decrease of $b_o$. Consequently $U\to\infty$ uniformly
+in time by H\"older on arbitrarily small balls.
+
+In fact every row concentrates in this sense as $a\downarrow0$. Otherwise split
+the vector at a fixed radius $r>0$ where some row has an exterior mass bounded
+below along a sequence. Both pieces lose a fixed amount of at least one mass,
+using row $o$ for the exterior piece. The two internal quotients are bounded
+away from one as in \sect{stability}. Cross interactions cost at most $C
+r^{2-d}$ by the radial shell formula. This would give $\eta_a\ge F\ge c U-C
+r^{2-d}$, impossible.
+
+\paragraph{An inward drift on a fixed annulus.}
+We claim that for small $a$ there is a common $c>0$ such that
+\begin{equation}\label{inward}
+             -\partial_r v_i(r,t)\ge c\qquad(1\le r\le2,\ t\ge0) .
+\end{equation}
+We include the uniformity argument since a small shell mass alone does not
+bound the heat gradient pointwise. As in the annular estimates of \lem{path},
+integrate \eqref{radflux} on a slightly larger annulus with the actual flux and
+the bounded additional field $\nabla b_i$. By \eqref{hist}, for the supremum
+$L_i$ of the density on that annulus at a fixed time,
+$L_i^m\le C(1+L_i^{1/p}+\sqrt{D_{u,b}})$ for any fixed $p>1$. This gives a
+uniform $L^{2m}_tL^\infty_x$ bound there on every unit interval by the
+integrated dissipation. Extend the heat history to negative times with the
+initial populations, which are supported near zero. For heat ages $0<s<\delta$
+the near contribution to the gradient on $[1,2]$ is $O(\delta^{1/2-1/(2m)})$ by
+H\"older and the heat gradient norm $C s^{-1/2}$, and separated sources cost an
+exponentially small amount. For ages above $\delta$, uniform concentration and
+the integrated Gaussian derivative bounds give uniform convergence of the
+internal field to that generated by the constant history of point masses $M_j$
+at zero. More explicitly, on a compact interval of positive ages the kernels
+are bounded and uniformly Lipschitz in the source point, and the remote ages
+are uniformly integrable. Letting $\delta$ decrease gives limiting internal
+radial derivative $-\sum_j\chi_{ij}M_j/(\sigma r^{d-1})$ uniformly on the
+annulus in every row, using only internal arrows in this sum. All these
+numerators are positive. The external derivative is nonpositive. This proves
+\eqref{inward}.
+
+\paragraph{Keeping the support bounded.}
+For each row let $s=|B_r|$, $\mathcal P(s)=\sigma r^{d-1}$ and
+$H_i(s,t)=\int_{B_r}u_i$. On positive compact volume strips,
+\[
+ H_{i,t}=D_i\mathcal P^2\partial_s(H_{i,s}^m)+Z_i H_{i,s},
+ \qquad Z_i=-\mathcal P\partial_r v_i .
+\]
+Use a stationary lower comparison $J_i$ on $r\ge1$ with
+\[
+ J_i(|B_1|)=M_i-\zeta,\qquad
+ J_{i,s}=C_\zeta(3/2-r)_+^{1/\theta},\qquad
+ J_i(|B_{3/2}|)=M_i ,
+\]
+where $C_\zeta$ is proportional to $\zeta$. Its pressure slope in $r$ has
+magnitude $D_i m C_\zeta^\theta/\theta<c/2$ for a fixed sufficiently small
+$\zeta>0$. Thus it is a subsolution for the drift coefficient $(c/2)\mathcal P$
+through $r=3/2$ and for any coefficient on the plateau. The inner boundary
+order holds for all time by uniform concentration when $a$ is small. The
+initial order holds by compact support of the initial data inside $r=1$.
+
+Fix $T<\infty$ and $0<\varepsilon<M_i-\zeta$. Choose a large outer
+radius $R>2$ so that $J_i-\varepsilon\le H_i$ there for every
+$t\in[0,T]$, by compactness of the $L^1$ traces. On
+$I=[|B_1|,|B_R|]$, $ds/dr=\mathcal P(s)$ and $H_{i,s}=u_i$.
+The primitive test of \sect{enclosed} and the spatial Sobolev bound
+give, with both inclusions in $L^2(I\times(0,T))$,
+\[
+ \begin{aligned}
+ \partial_s(H_{i,s}^m)&=\mathcal P^{-1}\partial_r u_i^m\in L^2,\\
+ \partial_t H_i&=D_i\mathcal P^2\partial_s(H_{i,s}^m)
+                         + Z_i H_{i,s}\in L^2 .
+ \end{aligned}
+\]
+There is no flux constant at zero. Here $Z_i$ is bounded on this
+strip and $H_i\in C([0,T];L^2(I))$ by the $L^1$ traces. For the
+other function, $\partial_t(J_i-\varepsilon)=0$ and
+$\partial_s(J_{i,s}^m)$ is bounded across $r=3/2$ since $m/\theta>1$.
+
+Choose a smooth lower bound $\underline Z(s)$ for $Z_i(s,t)$
+equal to $(c/2)\mathcal P(s)$ through $r=3/2$ and transitioning
+before $r=2$ to a sufficiently negative constant. This is possible
+by \eqref{inward}. Since $H_{i,s}\ge0$, $H_i$ is a supersolution
+for this lower coefficient. The right side for $J_i-\varepsilon$
+on the sloping part is
+$\mathcal P J_{i,s}(c/2-D_i m C_\zeta^\theta/\theta)\ge0$
+and vanishes on the plateau. Put $v=J_i-\varepsilon-H_i$.
+The test $\mathcal P^{-2}v_+$ has zero boundary traces. As in
+\lem{lower} it gives
+\begin{equation}\label{striptest}
+ \begin{aligned}
+ \frac12\frac d{dt}\int_I\frac{v_+^2}{\mathcal P^2}\,ds
+ &\le -D_i\int_{\{v>0\}}(J_{i,s}-H_{i,s})(J_{i,s}^m-H_{i,s}^m)\,ds\\
+ &\quad-\frac12\int_I(\underline Z/\mathcal P^2)'v_+^2\,ds .
+ \end{aligned}
+\end{equation}
+The first integral on the right has nonpositive contribution. The
+second is bounded above by a constant times the tested norm. No
+derivative of $Z_i$ is needed. Gronwall gives the order, and
+$\varepsilon\downarrow0$ at the fixed radius $3/2$ proves confinement
+of the block on every finite horizon. The source need not be confined
+to this ball.
+
+\paragraph{Divergence of the peak.}
+Fix such an $a$. Suppose $B(t_n)$ stays bounded for some $t_n\to\infty$. The
+integrated dissipation on $[t_n,t_n+1]$ tends to zero. As at the end of
+\sect{energy}, the cutoff variation estimate for the actual flux then gives
+uniformly small mass in every ball of a sufficiently small fixed radius on
+these intervals, hence $F\ge U/2-C$ and $U\le C$. Choose slices there with
+$D_{u,b}+\|h_t\|_2^2\to0$. There is no atom at zero by the $L^m$ bound. The
+common compact support prevents any loss of mass. The annular compactness
+argument of \eqref{radflux}, with the fixed smooth input retained, now gives a
+diffuse radial limit $f$ of the full masses satisfying
+\[
+ k_i(f_i^m)'=-f_i\left(\frac{\sum_j A_{ij}M_j(r)}{\sigma r^{d-1}}
+                                  + w_i(-b_i'(r))\right),
+ \qquad M_j(r)=\int_{B_r} f_j .
+\]
+Each density is nonincreasing and positive from the center up to its edge.
+
+This contradicts the radial supporting plane of \lem{diffuse} with the external
+force retained. Let $\varrho_i(z)$ be the radius of mass label
+$0<z<M_i$ in $f_i$ and $t_i(z)$ the power $2-d$ of its radius in the
+critical competitor $Q_i$. Differentiating
+$B_i=k_i\sigma\varrho_i^{2d-2} f_i(\varrho_i)^m/(d-2)$
+as in \eqref{plane} gives
+\[
+ \Phi_{i,1}-B_i'=
+ \frac{\sum_j A_{ij}M_j(\varrho_i)}{(d-2)\sigma}
+ +\frac{w_i(-b_i'(\varrho_i))\varrho_i^{d-1}}{d-2}.
+\]
+Retain the second term on a compact interior label interval $I$ of
+positive length in row $o$. The lower boundary product still costs
+$O(z)$ by $\varrho_i^d f_i(\varrho_i)\le dz/\sigma$ and $t_i(z)=O(z^{-\theta})$. The upper
+boundary has nonnegative sign. The critical competitor has positive density on
+its interior, so the same calculation applies on truncated label intervals
+directly. Pairing the two orders of shell labels as there gives
+\[
+ U(Q)\ge W(Q)+\frac{w_o}{d-2}
+       \int_I (-b_o'(\varrho_o(z)))\varrho_o(z)^{d-1} t_o(z)\,dz>W(Q).
+\]
+But $F(Q)=0$. This excludes every bounded sequence of late peaks and proves the
+proposition. Even the two scalar rows with unit arrows and unit diffusivities
+give such an example.
+
+\end{proof}
+
+
+\section{Scope of the dichotomies}\label{scope}
+
+\paragraph{What the masses determine.}
+The same internal equilibrium problem governs both thresholds.
+On an isolated critical component, dilating a stationary profile
+gives arbitrarily high peaks at fixed masses. At $\Sdir=1$, if
+a critical component receives an external arrow, \sect{sec:5}
+gives growth along a single trajectory of \eqref{eq:1}. For
+\eqref{heat} the general necessity argument uses a family of data,
+and Proposition~\ref{grow} treats one stationary input.
+
+For \eqref{eq:1} the example of \sect{sep} uses a reducible network.
+On one isolated unbalanced supercritical component the existence of
+a nonradial global solution changing shape remains open here.
+Indeed a common translation by $z$ changes the unpaired virial
+by $z$ dotted with the net weighted force. Two disjoint radial
+bumps have nonzero net force when their two weighted sensitivities
+differ. Any remaining species may be placed far from this pair and
+from one another. Cancellation for every configuration requires
+detailed balance.
+
+\paragraph{Restrictions on diffusing signals.}
+In \eqref{eq:6} substitution from \eqref{heat} adds
+$-\tau_i h\int_{\{u_i>h\}}\partial_t v_i$. For smooth compact
+population data with overlapping positive bands in a responding
+row, take $v_i^0=cV_i[u^0]$. The initial signal derivative is
+$(1-c)\sum_j\chi_{ij}u_j^0/\tau_i$ in distributions, as follows
+by averaging the heat equation against smooth tests. The choices
+$c=0$ and $c=2$ give opposite signs.
+
+Consider a local quadratic signal energy with gradient matrix
+$B=B^T>0$, coupling $-\int u^T D_w v$, $D_w=\operatorname{diag}(w_i)$,
+and symmetric positive signal mobility $L$. With
+$T=\operatorname{diag}(\tau_i)$, matching \eqref{heat} requires
+\[
+ LB=T^{-1},\qquad L D_w=T^{-1}\chi .
+\]
+Symmetry of $L$ forces $BT=TB$. Thus $B\chi=D_w$ and
+$D_w\chi=D_w B^{-1}D_w$ is symmetric positive definite with
+couplings only at equal times. Factoring through fewer signals as
+in \sect{energy} permits semidefinite blocks. A directed cycle of
+length three and the balanced pure cross pair both lie outside this
+construction. This calculation concerns the specified energy alone.
+
+\paragraph{Dependence on the initial signal.}
+Even at fixed $\|g^0\|_1$, an estimate in terms of the initial
+population peak alone fails. Take a single row with $\chi=0$,
+a fixed nonnegative smooth compact density equal to one near zero,
+and a nonnegative smooth compact $\phi$ with $\nabla\phi=-x$
+on $B_1$. For $0<r<1$ set
+\[
+ v_r^0(x)=r^{2-d}\phi(x/r),\qquad
+ g_r^0(x)=-r^{-d}(\Delta\phi)(x/r).
+\]
+Then $v_r^0=N*g_r^0$ and $\|g_r^0\|_1=\|\Delta\phi\|_1$.
+Without changing the density height put $U_r(y,s)=u_r(ry,r^d s)$.
+The equation becomes
+\[
+ \partial_s U_r=D r^{d-2}\Delta U_r^m
+  -\operatorname{div}\big(U_r\nabla e^{r^{d-2}s\Delta/\tau}\phi\big).
+\]
+The moving-height test of \sect{high} with bounded negative
+divergence gives $\|U_r(s)\|_\infty\le
+e^{s\|\Delta\phi\|_\infty}\|u^0\|_\infty$. Indeed use the initial
+peak times this exponential as the height. The drift contribution
+on the superlevel set is at most the height derivative times its
+volume, which the moving height cancels.
+
+Fix $S>0$. Solve the backward transport equation for the velocity
+$\nabla\phi$ with a nonzero smooth nonnegative final test supported
+in $B_{e^{-S}/2}$. Its support stays inside $B_1$ throughout, where
+the limiting flow is $y\mapsto e^{-s}y$. On this compact cylinder
+the drift converges uniformly, and the diffusion term in the
+pairing tends to zero by the displayed bound and $d>2$. The
+initial density there is one for small $r$. The limiting pairing
+at $S$ therefore equals $e^{dS}$ times the integral of the final
+test. Thus $\liminf_{r\downarrow0}\|u_r(r^dS)\|_\infty\ge e^{dS}$.
+Taking $S$ arbitrarily large proves the assertion. A decoupled
+stationary critical row gives the same obstruction at $\Sdir=1$.
+
+\paragraph{Solution classes.}
+The $L^1$ traces and sharp smoothing power of \sect{sec:6} concern
+\eqref{eq:1}. Uniqueness for arbitrary $L^1$ traces remains open.
+For \eqref{heat} we assume bounded integrable densities. Only the
+maximum need diverge at collapse, since an independent pure
+diffuser with zero signal stays bounded. We do not treat initial
+measures, collapse rates or continuation past collapse. The kernel
+also matters. For some interactions decaying faster than the
+Newtonian potential, Bedrossian \cite{Bed} obtains global solutions
+of arbitrary mass by spreading out the data.
 
 \paragraph{Scope of the computations.}
-The companion script checks rational identities and signs for the
-exponents, finite instances of level comparison and interval
-averaging, first variations of the reduced deformation formula,
-and finite examples of the graph and cutoff estimates. It takes
-the differential identities as inputs. The estimates at moving
-edges, the comparison principles, the fixed point and the compactness
-arguments are analytic.
+The script certifies rational identities and coefficient signs on
+dimension ranges. Finite tests cover level comparisons, graphs,
+first variations, separated sources, interval forces, harmonic
+kernels, energies and rescalings. The endpoint tests assume
+orthogonal dilations. The annular tests check only the spatial
+sign. The minimizers, strip derivatives, spectral kernel,
+compactness and evolution theorems are proved analytically.
 
 \section*{Author contributions and use of AI}
 Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
@@ -2562,7 +5045,9 @@ Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical 
 \pdfbookmark[1]{References}{references}
 \begin{thebibliography}{99}
 \small
-\setlength{\itemsep}{4pt}
+\setlength{\parsep}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\itemsep}{2.7pt}
 
 \bibitem{Bed}
 J.~Bedrossian.
@@ -2611,6 +5096,13 @@ V.~Calvez, J.~A.~Carrillo and F.~Hoffmann.
 singular Keller--Segel type models}.
 \emph{Nonlinear Anal.} \textbf{205} (2021), 112222.
 
+\bibitem{CLLS}
+E.~Carlen, M.~Lewin, E.~H.~Lieb and R.~Seiringer.
+\doi{10.1007/s00526-025-03062-x}{Stability estimate for the
+Lane--Emden inequality}.
+\emph{Calc. Var. Partial Differential Equations} \textbf{64} (2025),
+no.~7, article~226.
+
 \bibitem{CHVY}
 J.~A.~Carrillo, S.~Hittmeir, B.~Volzone and Y.~Yao.
 \doi{10.1007/s00222-019-00898-x}{Nonlinear aggregation-diffusion
@@ -2643,10 +5135,22 @@ C.~Elbar, A.~Fern\'andez-Jim\'enez and F.~Santambrogio.
 approach for the Keller--Segel system with critical exponent}.
 arXiv:2512.17772, revised October 2026.
 
+\bibitem{Eriksson}
+L.~Eriksson.
+\href{https://airr.science/papers/ARR-2026-15B0RGX4GV9NB8B0/ARR-2026-15B0RGX4GV9NB8B0-v1.pdf}{Sharp local stability at the Chandrasekhar mass.
+Quadrupole selection and the fourth-order cost of fixing the scale}.
+AIRR working paper ARR-2026-15B0RGX4GV9NB8B0, 24~December 2026.
+
 \bibitem{HT}
 S.~He and E.~Tadmor.
 \doi{10.1512/iumj.2021.70.8527}{Multi-species Patlak--Keller--Segel system}.
 \emph{Indiana Univ. Math. J.} \textbf{70} (2021), no.~4, 1577--1624.
+
+\bibitem{ILM}
+K.~Ishige, P.~Lauren\c{c}ot and N.~Mizoguchi.
+\doi{10.1007/s00208-016-1400-7}{Blow-up behavior of solutions to a
+degenerate parabolic--parabolic Keller--Segel system}.
+\emph{Math. Ann.} \textbf{367} (2017), nos.~1--2, 461--499.
 
 \bibitem{KW}
 D.~Karmakar and G.~Wolansky.
@@ -2660,6 +5164,19 @@ I.~Kim and Y.~Yao.
 \doi{10.1137/110823584}{The Patlak--Keller--Segel model and its variations:
 properties of solutions via maximum principle}.
 \emph{SIAM J. Math. Anal.} \textbf{44} (2012), no.~2, 568--602.
+
+\bibitem{LM}
+P.~Lauren\c{c}ot and N.~Mizoguchi.
+\doi{10.1016/j.anihpc.2015.11.002}{Finite time blowup for the
+parabolic--parabolic Keller--Segel system with critical diffusion}.
+\emph{Ann. Inst. H. Poincar\'e C Anal. Non Lin\'eaire}
+\textbf{34} (2017), no.~1, 197--220.
+
+\bibitem{LW}
+K.~Lin and S.~Wang.
+\doi{10.1088/1361-6544/ae3518}{Sharp critical mass criterion for the
+fully parabolic Keller--Segel system with the intermediate exponent}.
+\emph{Nonlinearity} \textbf{39} (2026), no.~1, 015008.
 
 \bibitem{LZ}
 K.~Lin and R.~Zeng.
